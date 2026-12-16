@@ -3,7 +3,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const read = (path) => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
 const lock = JSON.parse(read("package-lock.json"));
-const targets = ["x86_64-pc-windows-msvc", "x86_64-pc-windows-gnu", "aarch64-linux-android"];
+const targets = [
+  "x86_64-pc-windows-msvc",
+  "x86_64-pc-windows-gnu",
+  "aarch64-linux-android",
+  "wasm32-unknown-unknown",
+];
 const metadata = JSON.parse(
   execFileSync(
     "cargo",
@@ -46,7 +51,7 @@ for (const p of metadata.packages) {
 }
 const components = [...records.keys()].sort().map((key) => records.get(key));
 const scope =
-  "M0 source inventory for the npm lock (including optional tooling) and Cargo Windows x64 and Android ARM64 targets. Generated Gradle, SDK and runtime artifacts need separate release review.";
+  "M1 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review.";
 const bom = {
   bomFormat: "CycloneDX",
   specVersion: "1.6",

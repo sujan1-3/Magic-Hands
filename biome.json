@@ -7,6 +7,7 @@
       "scripts/**",
       "*.json",
       "apps/ui/tsconfig.json",
+      "apps/ui/vite.config.ts",
       "apps/desktop/tauri.conf.json",
       "!package-lock.json"
     ]

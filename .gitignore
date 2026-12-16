@@ -1,3 +1,4 @@
+apps/ui/generated/
 node_modules/
 dist/
 target/

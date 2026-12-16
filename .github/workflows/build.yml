@@ -26,8 +26,10 @@ jobs:
           node-version: 26.13.1
           cache: npm
       - run: rustup show active-toolchain
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
       - run: npm run check
+      - run: npm run benchmark
       - run: npm run desktop:build
       - name: Check the executable and lockfiles
         shell: pwsh
@@ -62,10 +64,17 @@ jobs:
       - name: Prepare SDK and Rust target
         run: |
           rustup show active-toolchain
-          rustup target add aarch64-linux-android
+          rustup target add aarch64-linux-android wasm32-unknown-unknown
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0" "build-tools;37.0.0" "ndk;30.0.16248370"
           echo "NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
       - run: npm ci
+      - name: Run the published sandbox offline in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/m1"
+          source "$RUNNER_TEMP/m1/bin/activate"
+          python -m pip install playwright==1.58.0
+          python -m playwright install chromium --only-shell
+          python tests/browser.py
       - run: npm run android:init
       - run: npm run android:build
       - name: Verify APK contents and lockfiles

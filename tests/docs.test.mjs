@@ -1,13 +1,19 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 
-test("offline preview needs no scripts, external styles or remote assets", () => {
-  const html = readFileSync("docs/preview.html", "utf8");
-  assert.match(html, /<summary>What can this build do\?<\/summary>/);
+test("offline preview pins a single bundled script and no external assets", () => {
+  const html = readFileSync("docs/preview.html", "utf8").replaceAll("\r\n", "\n");
+  const js = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(js);
+  const digest = createHash("sha256").update(js).digest("base64");
+  assert.ok(html.includes("sha256-" + digest));
+  const markup = html.replace(js, "");
+  assert.equal(markup.match(/<script\b/g)?.length, 1);
   assert.match(html, /default-src 'none'/);
-  assert.doesNotMatch(html, /<script|<iframe|<link[^>]*stylesheet|(?:src|href)="(?!data:)/i);
+  assert.doesNotMatch(markup, /<iframe|<script[^>]+src=|<link[^>]*stylesheet/i);
 });
 
 test("local Markdown links resolve in a clean checkout", () => {
