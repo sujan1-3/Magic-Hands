@@ -1590,6 +1590,10 @@ dependencies = [
 [[package]]
 name = "magichands-core"
 version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "magichands-mcp"
@@ -1602,6 +1606,14 @@ version = "0.0.1"
 [[package]]
 name = "magichands-providers"
 version = "0.0.1"
+
+[[package]]
+name = "magichands-sandbox-web"
+version = "0.0.1"
+dependencies = [
+ "magichands-core",
+ "serde_json",
+]
 
 [[package]]
 name = "markup5ever"
