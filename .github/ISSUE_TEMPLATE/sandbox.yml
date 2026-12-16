@@ -1,0 +1,17 @@
+name: Suggest a sandbox task
+description: Propose an M1 test that needs no real device or accounts.
+title: "[Sandbox] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What would someone ask the assistant to do?
+      description: Use fictional details in a mock app such as Notes, Files or Mail.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should change, and when should the assistant pause or refuse?
+    validations:
+      required: true

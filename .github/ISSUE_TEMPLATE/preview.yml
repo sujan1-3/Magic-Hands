@@ -1,0 +1,38 @@
+name: Preview or build problem
+description: Help reproduce a browser, Windows or Android issue.
+title: "[Preview] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples only. Keep security reports and personal information private.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did you see the problem?
+      options:
+        - Offline HTML
+        - Browser development server
+        - Windows
+        - Android ARM64
+        - CI or documentation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, browser or WebView version, and commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Which steps reproduce it?
+      description: Include the command, keyboard input or gesture.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
