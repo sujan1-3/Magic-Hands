@@ -6,10 +6,23 @@
 uses loopback and Vite. Native builds embed the same static assets in the Tauri
 host. [main.rs](../apps/desktop/src/main.rs) calls the shared [Rust entry
 point](../apps/desktop/src/lib.rs). Android loads the same entry via Tauri's
-mobile macro. No IPC commands, action executors, background services or AI clients
-are registered. The empty crates establish ownership boundaries.
+mobile macro. There are no privileged commands, real executors or external model clients.
 
-## Proposed contracts for M1 and later
+[The core](../crates/core/src/lib.rs) owns a single session and runs both natively
+in tests and via an [import-free Wasm bridge](../crates/sandbox-web/src/lib.rs).
+The embedded module exchanges bounded UTF-8 requests with [the UI](../apps/ui/src/engine.ts).
+A session holds at most one streamed action or pending proposal. Each tick parses,
+checks or commits a candidate against the virtual desktop revision. An interrupt
+increments the epoch independently of the bounded event history. Old ticks and
+review tickets cannot authorize subsequent work. Rust checks a staged copy before
+replacing the desktop. The UI exposes the latest 256 redacted events.
+
+[The scripted provider](../crates/core/src/provider.rs) selects templates by word
+overlap. A fixed virtual clock and stable IDs make runs reproducible. A script
+can change only the five mock apps. Live mode will require a separate driver
+and a host-side security boundary. See [the sandbox reference](../sandbox/README.md).
+
+## Contracts for the live integration
 
 ```mermaid
 flowchart LR
@@ -42,6 +55,6 @@ Start with first frame, change threshold and timed heartbeat. Benchmark against
 sending every frame. Verify after dispatch and allow one alternative only for a
 safe, idempotent step. For an uncertain send or deletion, ask without retry.
 
-The first implementation is a [sandbox](../sandbox/README.md). See
+The current implementation is a [sandbox](../sandbox/README.md). See
 [the plan](../PLANS.md) for device-specific gates and
 [the shell decision](decisions/0001-shell.md) for alternatives.

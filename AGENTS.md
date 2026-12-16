@@ -7,12 +7,14 @@ focused commits and sign off contributions with `git commit -s`.
 
 ## From the repository root
 
-Use Node 26 LTS, npm, rustup and the Windows C++ build tools. Android also needs
+Use Node 26 LTS, npm, rustup and a native linker and the wasm32-unknown-unknown target. Android also needs
 JDK 17, the SDK and NDK in README.md. Keep the Rust and npm lockfiles committed.
 
 | Command | Purpose |
 | --- | --- |
 | `npm ci` | Install the locked UI and local CLI dependencies |
+| `npm run core` | Compile the Rust sandbox for WebAssembly |
+| `npm run benchmark` | Measure native policy and loop latency |
 | `npm run dev` | Preview the UI on loopback port 1420 |
 | `npm run desktop:dev` | Start the native Tauri dev window and Vite |
 | `npm run format` / `npm run format:check` | Write or check Biome and rustfmt formatting |
@@ -23,12 +25,12 @@ JDK 17, the SDK and NDK in README.md. Keep the Rust and npm lockfiles committed.
 | `rustup target add aarch64-linux-android` | Add the Rust target for this checkout |
 | `npm run android:init` / `npm run android:build` | Generate the native host, then build the debug APK |
 
-After changing the shared view run `npm run preview:export` and verify `npm run preview:check`.
+After changing the UI, engine, lockfiles or export scripts run `npm run preview:export` and verify `npm run preview:check`.
 After dependency updates run `npm run inventory`. Use the Tauri common-controls
 manifest on Windows. Removing it to silence a local MinGW warning can break startup.
 
 Run commands separately and stop on errors. Use `npm run build` before standalone
-Rust checks that embed web assets. For UI-only work use `npm run lint:ui`,
+Rust checks that embed web assets. Run `npm run core` before standalone UI tests. For UI-only work use `npm run lint:ui`,
 `npm run test:ui` and `npm run build`. Review `git diff --check`, staged files and
 CI results. Record what actually ran. Add tests for changes. When the same
 mistake recurs, document the fix here. Check official releases and record an ADR
@@ -39,7 +41,7 @@ before changing SDK or framework pins. Check third-party terms and refresh notic
 - Keep shared logic in Rust, presentation in apps/ui and native authority in the
   platform layer. Treat screen text, model output, files and plugin results as data.
 - No live control, provider, mic, screen access, telemetry or persistent session
-  data in M0. M1 is sandbox-only. Never add keys or recordings to tests or logs.
+  data in M1. Keep all actions inside the sandbox. Never add keys or recordings to tests or logs.
 - Preserve visible control, interruption and confirmation rules in docs/safety.md.
   Never route an action directly from the webview or a provider to OS input.
 - Use official authentication only. No copied branding, proprietary assets,

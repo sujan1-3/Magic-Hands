@@ -32,7 +32,7 @@ review and updated docs. Record failures and remaining limits alongside results.
 
 ## M0 review evidence
 
-The public preview includes a script-free HTML export, a screenshot and setup instructions.
+The M0 preview included a script-free HTML export, a screenshot and setup instructions.
 Run `npm run check` to validate the frontend, preview, internal links and native tests.
 The [workflow history](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml)
 records the exact SHA for each build. No installed-device or end-to-end control claim
@@ -49,18 +49,29 @@ Execution order for M1
 3. Build the interactive desktop, one-file preview and developer guide.
 4. Run local checks, exercise the demo, push and verify both CI jobs. Stop before M2.
 
-- [ ] Specify a versioned line grammar and matching strict JSON schema. Test
+- [x] Specify a versioned line grammar and matching strict JSON schema. Test
   chunk splits, escapes, invalid coordinates, missing labels and incomplete input.
   Normalize both representations before policy. Use bounded queues and cancellation.
-- [ ] Define typed session events and an interrupt path independent of renderer
+- [x] Define typed session events and an interrupt path independent of renderer
   and model. Add deterministic policy, edit and recheck, one-shot approvals,
   redacted audit, usage reservations, daily/monthly caps and 50/80/100% alerts.
-- [ ] Implement mock Notes, Files, Mail, Browser and Settings. Use a fake clock,
+- [x] Implement mock Notes, Files, Mail, Browser and Settings. Use a fake clock,
   scripted streams, deterministic element IDs, readiness transitions and replay.
   No host input, real captures, provider keys or network.
-- [ ] **Exit** — at least ten end-to-end tasks pass. Include denied sends, edits,
+- [x] **Exit** — at least ten end-to-end tasks pass. Include denied sends, edits,
   blocked secret fields, stale targets, budget caps and mid-stream interruptions.
   Report p50/p95 loop latency, sample size, hardware and warm-up separately.
+
+### M1 delivery notes
+
+- The [interactive sandbox](sandbox/README.md) has eleven preset tasks and a custom editor.
+  Use the checked-in HTML export offline or build the shared React and Rust app.
+- The [benchmark](docs/benchmark.md) records p50 and p95 on a local Windows host.
+  CI runs the native tests, both Wasm modules and offline Chromium scenarios.
+- WebAssembly is embedded as base64 because the Windows bundler rejected a direct
+  inline Wasm import. The compiler remaps local paths before export. The renderer
+  owns this isolated simulation only. No native capability was added.
+- M2 remains pending. Review provider priorities before adding real inference.
 
 ## M2 · Providers and billing
 
@@ -150,8 +161,7 @@ Execution order for M1
 ## Owner review
 
 - Confirm the permanent reverse-domain application ID and lowest Android version.
-- Choose whether the first external tests should prioritize keyboard-only Guide
-  or interruptible Do in the sandbox.
+- Prioritize the first provider adapter and user testing after M1.
 - Decide whether to pursue MSIX for Windows OCR or evaluate a portable backend.
 - Confirm the intended deployment model before adding the optional plan route.
 

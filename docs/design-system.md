@@ -1,8 +1,9 @@
 # Sleight
 
 The current [theme](../apps/ui/src/theme.css) and [preview mark](../apps/ui/public/mark.svg)
-are a small starting set. The native disclosure uses a semantic summary,
-keyboard focus and no motion. The full design system is scheduled for M7.
+support light and dark themes. The sandbox pairs visible text with state colors,
+uses native buttons and a modal audit dialog, and respects reduced motion.
+The full design system is scheduled for M7.
 
 | Role | Light | Dark |
 | --- | --- | --- |

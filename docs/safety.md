@@ -1,6 +1,8 @@
 # Control and safety requirements
 
-M0 is an inert build. The following are acceptance gates for later work.
+M1 runs a closed set of in-memory actions. See [the actual sandbox limits](../sandbox/README.md).
+The controls below are requirements for later live integrations. Text heuristics
+in the demo can miss sensitive data and can block ordinary numbers. Use fictional data.
 
 | Situation | Required behavior |
 | --- | --- |

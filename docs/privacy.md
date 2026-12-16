@@ -1,8 +1,11 @@
 # Privacy
 
-The M0 view embeds local assets. It has no account setup, telemetry, crash
-reporting, provider requests, microphone, screen capture, memory or session log.
-The standalone HTML preview works offline. Installing dependencies and running
+M1 embeds its assets and a Rust WebAssembly module with no host imports.
+The standalone sandbox keeps drafts, scripts and usage in memory. Only a
+user-initiated export saves a redacted audit file. Clearing that log leaves
+the visible desktop and counters intact. Reloading clears the session. The app
+has no telemetry, provider requests, microphone or capture integration.
+Installing dependencies and running
 a development server involve normal developer tooling and loopback networking.
 The generated Android debug manifest includes internet and local-network
 permissions for the host. The shell does not request screen or microphone access.

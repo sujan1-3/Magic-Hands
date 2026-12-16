@@ -1,6 +1,6 @@
 # Security
 
-Only the current development branch receives fixes. M0 has no production
+Only the current development branch receives fixes. M1 has no production
 release and grants no AI model control over a device.
 
 Please do not post sensitive reports, tokens, personal data or reproductions

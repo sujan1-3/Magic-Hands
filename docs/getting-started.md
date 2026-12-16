@@ -2,7 +2,9 @@
 
 Start with the [browser quick start](../README.md#run-from-source). All commands
 below assume you have cloned the repository, run `npm ci` and are in the root.
-The first native build downloads dependencies. No model account is required.
+Source builds require rustup, a host linker and the wasm32-unknown-unknown target.
+Run `rustup target add wasm32-unknown-unknown` first. A download of the
+[standalone sandbox](../sandbox/README.md) needs none of these tools.
 
 ## Try a CI build
 
@@ -11,7 +13,7 @@ The first native build downloads dependencies. No model account is required.
 2. Extract the ZIP. The Windows artifact contains `magichands.exe`. On Windows
    10/11 x64 with WebView2 installed, open it normally. On Android use the
    ARM64 debug APK on a development device as described below.
-3. Check the offline status and keyboard disclosure. Close the app to finish.
+3. Run **Save an article** and check Notes for the saved Kyoto text. Close the app to finish.
    Remove the extracted folder on Windows or uninstall MagicHands on Android.
 
 Artifacts expire after seven days. These are unsigned Windows developer builds
@@ -82,7 +84,7 @@ $apk = "apps\desktop\gen\android\app\build\outputs\apk\universal\debug\app-unive
 & "$env:ANDROID_HOME\platform-tools\adb.exe" install $apk
 ```
 
-Open MagicHands from the launcher. Rotate the device and expand the disclosure.
+Open MagicHands from the launcher. Rotate the device and run **Email Dana**, then deny the simulated send.
 This build has no screen-sharing, microphone, assistant-role or accessibility
 setup step. A successful APK build alone does not certify device behavior.
 
@@ -97,6 +99,7 @@ setup step. A successful APK build alone does not certify device behavior.
 | Gradle cannot resolve Java, SDK or NDK | Confirm JDK 17 and that `$env:NDK_HOME\source.properties` exists. Set the variables in the same terminal as the build. |
 | Wrapper download timed out | Retry `npm run android:init` and confirm access to Gradle, Google Maven and Maven Central. Preserve checksum verification. |
 | APK reports conflicting signatures | CI and local debug signing keys can differ. Use a separate development profile or a build from the original signing environment. |
+| Missing WebAssembly target | Run `rustup target add wasm32-unknown-unknown` from the checkout, then `npm run core`. |
 | Preview check reports stale HTML | Run `npm run preview:export`, inspect the result and commit it with the view changes. |
 
 For further help, [open a reproducible report](https://github.com/sujan1-3/Magic-Hands/issues/new/choose).

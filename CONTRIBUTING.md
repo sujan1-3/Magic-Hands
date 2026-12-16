@@ -2,7 +2,7 @@
 
 Start with the [offline preview](docs/preview.html) or [run the UI](README.md#run-from-source).
 We welcome focused fixes, accessibility reports and corrections to the setup guide.
-The next product milestone is a simulation. Please discuss new native permissions,
+M1 runs an offline scripted simulation. Please discuss new native permissions,
 provider code or large dependencies in an issue before implementing them.
 
 ## A first pull request
@@ -20,6 +20,8 @@ provider code or large dependencies in an issue before implementing them.
 
 ## Local checks
 
+Follow the [source prerequisites](README.md#run-from-source). The export command builds the engine and UI before generating the standalone file.
+
 ```sh
 npm run preview:export
 npm run preview:check
@@ -27,6 +29,12 @@ npm run lint:ui
 npm run test:ui
 npm run build
 ```
+
+Check the Rust engine with `cargo test --locked -p magichands-core` and
+`npm run benchmark`. For the browser suite, install Python 3.12 or 3.13 in a virtual
+environment, run `python -m pip install playwright==1.58.0`, then
+`python -m playwright install chromium --only-shell` and `python tests/browser.py`.
+CI exercises the checked-in HTML file offline.
 
 After [native setup](docs/getting-started.md), use `npm run format` to apply
 formatting and `npm run check` for the complete suite. Build Windows with
