@@ -1,7 +1,6 @@
 # MagicHands execution plan
 
-**Current milestone · M0** — build and verify the empty Windows and Android
-apps. Stop for review before M1. Each later milestone starts with a scoped
+**Current milestone · M1** — ship an offline, interactive scripted sandbox. Each later milestone starts with a scoped
 plan and ends with tests, formatting, lint, type checks, native builds, a diff
 review and updated docs. Record failures and remaining limits alongside results.
 
@@ -42,6 +41,13 @@ CI path uses MSVC. The generated Gradle template uses compatibility APIs depreca
 for Gradle 10. Review the next Tauri template before upgrading.
 
 ## M1 · Deterministic sandbox
+
+Execution order for M1
+1. Share one Rust session engine across browser and native views via WebAssembly.
+2. Add a scripted streaming model and five isolated apps. Verify policy, cancellation,
+   approvals, usage and audit with integration tests and a latency benchmark.
+3. Build the interactive desktop, one-file preview and developer guide.
+4. Run local checks, exercise the demo, push and verify both CI jobs. Stop before M2.
 
 - [ ] Specify a versioned line grammar and matching strict JSON schema. Test
   chunk splits, escapes, invalid coordinates, missing labels and incomplete input.
