@@ -1,0 +1,486 @@
+MagicHands | Third-party source inventory
+
+M0 source inventory for the npm lock (including optional tooling) and Cargo Windows x64 and Android ARM64 targets. Generated Gradle, SDK and runtime artifacts need separate release review.
+Upstream packages retain their own licenses. Exact source archives are linked below.
+MPL-2.0 source and changes must remain available as applicable. See https://mozilla.org/MPL/2.0/.
+
+pkg:cargo/adler2@2.0.1  0BSD OR MIT OR Apache-2.0  https://crates.io/api/v1/crates/adler2/2.0.1/download
+pkg:cargo/aho-corasick@1.1.5  Unlicense OR MIT  https://crates.io/api/v1/crates/aho-corasick/1.1.5/download
+pkg:cargo/alloc-no-stdlib@3.0.0  BSD-3-Clause  https://crates.io/api/v1/crates/alloc-no-stdlib/3.0.0/download
+pkg:cargo/alloc-stdlib@0.3.0  BSD-3-Clause  https://crates.io/api/v1/crates/alloc-stdlib/0.3.0/download
+pkg:cargo/anyhow@1.0.105  MIT OR Apache-2.0  https://crates.io/api/v1/crates/anyhow/1.0.105/download
+pkg:cargo/atomic-waker@1.1.2  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/atomic-waker/1.1.2/download
+pkg:cargo/base64@0.23.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/base64/0.23.1/download
+pkg:cargo/bit-set@0.11.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/bit-set/0.11.1/download
+pkg:cargo/bit-vec@0.10.2  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/bit-vec/0.10.2/download
+pkg:cargo/bitflags@2.13.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/bitflags/2.13.2/download
+pkg:cargo/block-buffer@0.12.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/block-buffer/0.12.2/download
+pkg:cargo/brotli-decompressor@6.4.2  BSD-3-Clause OR MIT  https://crates.io/api/v1/crates/brotli-decompressor/6.4.2/download
+pkg:cargo/brotli@9.1.6  BSD-3-Clause AND MIT  https://crates.io/api/v1/crates/brotli/9.1.6/download
+pkg:cargo/byteorder@1.5.1  Unlicense OR MIT  https://crates.io/api/v1/crates/byteorder/1.5.1/download
+pkg:cargo/bytes@1.12.2  MIT  https://crates.io/api/v1/crates/bytes/1.12.2/download
+pkg:cargo/camino@1.2.6  MIT OR Apache-2.0  https://crates.io/api/v1/crates/camino/1.2.6/download
+pkg:cargo/cargo-platform@0.3.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/cargo-platform/0.3.3/download
+pkg:cargo/cargo_metadata@0.23.1  MIT  https://crates.io/api/v1/crates/cargo_metadata/0.23.1/download
+pkg:cargo/cargo_toml@1.0.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/cargo_toml/1.0.1/download
+pkg:cargo/cc@1.14.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/cc/1.14.0/download
+pkg:cargo/cesu8@1.1.0  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/cesu8/1.1.0/download
+pkg:cargo/cfb@0.14.0  MIT  https://crates.io/api/v1/crates/cfb/0.14.0/download
+pkg:cargo/cfg-if@1.0.5  MIT OR Apache-2.0  https://crates.io/api/v1/crates/cfg-if/1.0.5/download
+pkg:cargo/combine@4.6.10  MIT  https://crates.io/api/v1/crates/combine/4.6.10/download
+pkg:cargo/const-oid@0.10.3  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/const-oid/0.10.3/download
+pkg:cargo/cookie@0.18.4  MIT OR Apache-2.0  https://crates.io/api/v1/crates/cookie/0.18.4/download
+pkg:cargo/cpufeatures@0.3.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/cpufeatures/0.3.2/download
+pkg:cargo/crc32fast@1.5.6  MIT OR Apache-2.0  https://crates.io/api/v1/crates/crc32fast/1.5.6/download
+pkg:cargo/crossbeam-channel@0.5.17  MIT OR Apache-2.0  https://crates.io/api/v1/crates/crossbeam-channel/0.5.17/download
+pkg:cargo/crossbeam-utils@0.8.23  MIT OR Apache-2.0  https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/download
+pkg:cargo/crypto-common@0.2.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/crypto-common/0.2.2/download
+pkg:cargo/cssparser-macros@0.7.1  MPL-2.0  https://crates.io/api/v1/crates/cssparser-macros/0.7.1/download
+pkg:cargo/cssparser@0.38.0  MPL-2.0  https://crates.io/api/v1/crates/cssparser/0.38.0/download
+pkg:cargo/ctor@1.0.15  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/ctor/1.0.15/download
+pkg:cargo/darling@0.24.1  MIT  https://crates.io/api/v1/crates/darling/0.24.1/download
+pkg:cargo/darling_core@0.24.1  MIT  https://crates.io/api/v1/crates/darling_core/0.24.1/download
+pkg:cargo/darling_macro@0.24.1  MIT  https://crates.io/api/v1/crates/darling_macro/0.24.1/download
+pkg:cargo/deranged@0.5.9  MIT OR Apache-2.0  https://crates.io/api/v1/crates/deranged/0.5.9/download
+pkg:cargo/derive_more-impl@2.1.1  MIT  https://crates.io/api/v1/crates/derive_more-impl/2.1.1/download
+pkg:cargo/derive_more@2.1.1  MIT  https://crates.io/api/v1/crates/derive_more/2.1.1/download
+pkg:cargo/digest@0.11.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/digest/0.11.3/download
+pkg:cargo/dirs-sys@0.5.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/dirs-sys/0.5.0/download
+pkg:cargo/dirs@7.0.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/dirs/7.0.0/download
+pkg:cargo/displaydoc@0.2.7  MIT OR Apache-2.0  https://crates.io/api/v1/crates/displaydoc/0.2.7/download
+pkg:cargo/dom_query@0.30.0  MIT  https://crates.io/api/v1/crates/dom_query/0.30.0/download
+pkg:cargo/dpi@0.1.2  Apache-2.0 AND MIT  https://crates.io/api/v1/crates/dpi/0.1.2/download
+pkg:cargo/dtoa-short@0.3.5  MPL-2.0  https://crates.io/api/v1/crates/dtoa-short/0.3.5/download
+pkg:cargo/dtoa@1.0.11  MIT OR Apache-2.0  https://crates.io/api/v1/crates/dtoa/1.0.11/download
+pkg:cargo/dunce@1.0.5  CC0-1.0 OR MIT-0 OR Apache-2.0  https://crates.io/api/v1/crates/dunce/1.0.5/download
+pkg:cargo/dyn-clone@1.0.20  MIT OR Apache-2.0  https://crates.io/api/v1/crates/dyn-clone/1.0.20/download
+pkg:cargo/embed-resource@3.0.12  MIT  https://crates.io/api/v1/crates/embed-resource/3.0.12/download
+pkg:cargo/equivalent@1.0.3  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/equivalent/1.0.3/download
+pkg:cargo/erased-serde@0.4.12  MIT OR Apache-2.0  https://crates.io/api/v1/crates/erased-serde/0.4.12/download
+pkg:cargo/fastrand@2.5.0  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/fastrand/2.5.0/download
+pkg:cargo/fdeflate@0.3.7  MIT OR Apache-2.0  https://crates.io/api/v1/crates/fdeflate/0.3.7/download
+pkg:cargo/find-msvc-tools@0.1.18  MIT OR Apache-2.0  https://crates.io/api/v1/crates/find-msvc-tools/0.1.18/download
+pkg:cargo/flate2@1.1.11  MIT OR Apache-2.0  https://crates.io/api/v1/crates/flate2/1.1.11/download
+pkg:cargo/fnv@1.0.7  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/fnv/1.0.7/download
+pkg:cargo/foldhash@0.2.0  Zlib  https://crates.io/api/v1/crates/foldhash/0.2.0/download
+pkg:cargo/form_urlencoded@1.2.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/form_urlencoded/1.2.3/download
+pkg:cargo/futures-channel@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-channel/0.3.34/download
+pkg:cargo/futures-core@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-core/0.3.34/download
+pkg:cargo/futures-io@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-io/0.3.34/download
+pkg:cargo/futures-macro@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-macro/0.3.34/download
+pkg:cargo/futures-sink@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-sink/0.3.34/download
+pkg:cargo/futures-task@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-task/0.3.34/download
+pkg:cargo/futures-util@0.3.34  MIT OR Apache-2.0  https://crates.io/api/v1/crates/futures-util/0.3.34/download
+pkg:cargo/getrandom@0.3.4  MIT OR Apache-2.0  https://crates.io/api/v1/crates/getrandom/0.3.4/download
+pkg:cargo/getrandom@0.4.4  MIT OR Apache-2.0  https://crates.io/api/v1/crates/getrandom/0.4.4/download
+pkg:cargo/glob@0.3.4  MIT OR Apache-2.0  https://crates.io/api/v1/crates/glob/0.3.4/download
+pkg:cargo/hashbrown@0.17.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/hashbrown/0.17.2/download
+pkg:cargo/heck@0.5.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/heck/0.5.0/download
+pkg:cargo/html5ever@0.40.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/html5ever/0.40.1/download
+pkg:cargo/http-body-util@0.1.5  MIT  https://crates.io/api/v1/crates/http-body-util/0.1.5/download
+pkg:cargo/http-body@1.1.0  MIT  https://crates.io/api/v1/crates/http-body/1.1.0/download
+pkg:cargo/http@1.6.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/http/1.6.0/download
+pkg:cargo/httparse@1.10.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/httparse/1.10.1/download
+pkg:cargo/hybrid-array@0.4.16  MIT OR Apache-2.0  https://crates.io/api/v1/crates/hybrid-array/0.4.16/download
+pkg:cargo/hyper-util@0.1.22  MIT  https://crates.io/api/v1/crates/hyper-util/0.1.22/download
+pkg:cargo/hyper@1.13.1  MIT  https://crates.io/api/v1/crates/hyper/1.13.1/download
+pkg:cargo/ico@0.6.0  MIT  https://crates.io/api/v1/crates/ico/0.6.0/download
+pkg:cargo/icu_collections@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_collections/2.4.0/download
+pkg:cargo/icu_locale_core@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_locale_core/2.4.0/download
+pkg:cargo/icu_normalizer@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_normalizer/2.4.0/download
+pkg:cargo/icu_normalizer_data@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_normalizer_data/2.4.0/download
+pkg:cargo/icu_properties@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_properties/2.4.0/download
+pkg:cargo/icu_properties_data@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_properties_data/2.4.0/download
+pkg:cargo/icu_provider@2.4.0  Unicode-3.0  https://crates.io/api/v1/crates/icu_provider/2.4.0/download
+pkg:cargo/ident_case@1.0.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/ident_case/1.0.1/download
+pkg:cargo/idna@1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/idna/1.1.0/download
+pkg:cargo/idna_adapter@1.2.2  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/idna_adapter/1.2.2/download
+pkg:cargo/indexmap@2.15.0  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/indexmap/2.15.0/download
+pkg:cargo/infer@0.22.0  MIT  https://crates.io/api/v1/crates/infer/0.22.0/download
+pkg:cargo/ipnet@2.12.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/ipnet/2.12.3/download
+pkg:cargo/itoa@1.0.19  MIT OR Apache-2.0  https://crates.io/api/v1/crates/itoa/1.0.19/download
+pkg:cargo/jni-sys-macros@0.4.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/jni-sys-macros/0.4.1/download
+pkg:cargo/jni-sys@0.3.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/jni-sys/0.3.1/download
+pkg:cargo/jni-sys@0.4.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/jni-sys/0.4.1/download
+pkg:cargo/jni@0.21.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/jni/0.21.1/download
+pkg:cargo/json-patch@5.0.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/json-patch/5.0.0/download
+pkg:cargo/jsonptr@0.8.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/jsonptr/0.8.2/download
+pkg:cargo/keyboard-types@0.8.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/keyboard-types/0.8.3/download
+pkg:cargo/libc@0.2.191  MIT OR Apache-2.0  https://crates.io/api/v1/crates/libc/0.2.191/download
+pkg:cargo/litemap@0.8.3  Unicode-3.0  https://crates.io/api/v1/crates/litemap/0.8.3/download
+pkg:cargo/lock_api@0.4.14  MIT OR Apache-2.0  https://crates.io/api/v1/crates/lock_api/0.4.14/download
+pkg:cargo/log@0.4.35  MIT OR Apache-2.0  https://crates.io/api/v1/crates/log/0.4.35/download
+pkg:cargo/markup5ever@0.40.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/markup5ever/0.40.0/download
+pkg:cargo/memchr@2.8.4  Unlicense OR MIT  https://crates.io/api/v1/crates/memchr/2.8.4/download
+pkg:cargo/mime@0.3.18  MIT OR Apache-2.0  https://crates.io/api/v1/crates/mime/0.3.18/download
+pkg:cargo/miniz_oxide@0.8.9  MIT OR Zlib OR Apache-2.0  https://crates.io/api/v1/crates/miniz_oxide/0.8.9/download
+pkg:cargo/miniz_oxide@0.9.1  MIT OR Zlib OR Apache-2.0  https://crates.io/api/v1/crates/miniz_oxide/0.9.1/download
+pkg:cargo/mio@1.2.6  MIT  https://crates.io/api/v1/crates/mio/1.2.6/download
+pkg:cargo/muda@0.22.2  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/muda/0.22.2/download
+pkg:cargo/ndk-context@0.1.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/ndk-context/0.1.1/download
+pkg:cargo/ndk-sys@0.6.0+11769913  MIT OR Apache-2.0  https://crates.io/api/v1/crates/ndk-sys/0.6.0+11769913/download
+pkg:cargo/ndk@0.9.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/ndk/0.9.0/download
+pkg:cargo/new_debug_unreachable@1.0.6  MIT  https://crates.io/api/v1/crates/new_debug_unreachable/1.0.6/download
+pkg:cargo/num-conv@0.2.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/num-conv/0.2.2/download
+pkg:cargo/num_enum@0.7.6  BSD-3-Clause OR MIT OR Apache-2.0  https://crates.io/api/v1/crates/num_enum/0.7.6/download
+pkg:cargo/num_enum_derive@0.7.6  BSD-3-Clause OR MIT OR Apache-2.0  https://crates.io/api/v1/crates/num_enum_derive/0.7.6/download
+pkg:cargo/option-ext@0.2.0  MPL-2.0  https://crates.io/api/v1/crates/option-ext/0.2.0/download
+pkg:cargo/parking_lot@0.12.5  MIT OR Apache-2.0  https://crates.io/api/v1/crates/parking_lot/0.12.5/download
+pkg:cargo/parking_lot_core@0.9.12  MIT OR Apache-2.0  https://crates.io/api/v1/crates/parking_lot_core/0.9.12/download
+pkg:cargo/percent-encoding@2.3.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/percent-encoding/2.3.2/download
+pkg:cargo/phf@0.14.0  MIT  https://crates.io/api/v1/crates/phf/0.14.0/download
+pkg:cargo/phf_codegen@0.14.0  MIT  https://crates.io/api/v1/crates/phf_codegen/0.14.0/download
+pkg:cargo/phf_generator@0.14.0  MIT  https://crates.io/api/v1/crates/phf_generator/0.14.0/download
+pkg:cargo/phf_macros@0.14.0  MIT  https://crates.io/api/v1/crates/phf_macros/0.14.0/download
+pkg:cargo/phf_shared@0.14.0  MIT  https://crates.io/api/v1/crates/phf_shared/0.14.0/download
+pkg:cargo/pin-project-lite@0.2.19  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/pin-project-lite/0.2.19/download
+pkg:cargo/plist@1.10.5  MIT  https://crates.io/api/v1/crates/plist/1.10.5/download
+pkg:cargo/png@0.18.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/png/0.18.1/download
+pkg:cargo/potential_utf@0.1.6  Unicode-3.0  https://crates.io/api/v1/crates/potential_utf/0.1.6/download
+pkg:cargo/powerfmt@0.2.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/powerfmt/0.2.1/download
+pkg:cargo/precomputed-hash@0.1.1  MIT  https://crates.io/api/v1/crates/precomputed-hash/0.1.1/download
+pkg:cargo/proc-macro-crate@3.5.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/proc-macro-crate/3.5.0/download
+pkg:cargo/proc-macro2@1.0.107  MIT OR Apache-2.0  https://crates.io/api/v1/crates/proc-macro2/1.0.107/download
+pkg:cargo/quick-xml@0.42.0  MIT  https://crates.io/api/v1/crates/quick-xml/0.42.0/download
+pkg:cargo/quote@1.0.47  MIT OR Apache-2.0  https://crates.io/api/v1/crates/quote/1.0.47/download
+pkg:cargo/raw-window-handle@0.6.2  MIT OR Apache-2.0 OR Zlib  https://crates.io/api/v1/crates/raw-window-handle/0.6.2/download
+pkg:cargo/regex-automata@0.4.19  MIT OR Apache-2.0  https://crates.io/api/v1/crates/regex-automata/0.4.19/download
+pkg:cargo/regex-syntax@0.8.12  MIT OR Apache-2.0  https://crates.io/api/v1/crates/regex-syntax/0.8.12/download
+pkg:cargo/regex@1.13.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/regex/1.13.2/download
+pkg:cargo/reqwest@0.13.5  MIT OR Apache-2.0  https://crates.io/api/v1/crates/reqwest/0.13.5/download
+pkg:cargo/rustc-hash@2.1.5  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/rustc-hash/2.1.5/download
+pkg:cargo/rustc_version@0.4.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/rustc_version/0.4.1/download
+pkg:cargo/rustversion@1.0.23  MIT OR Apache-2.0  https://crates.io/api/v1/crates/rustversion/1.0.23/download
+pkg:cargo/same-file@1.0.6  Unlicense OR MIT  https://crates.io/api/v1/crates/same-file/1.0.6/download
+pkg:cargo/schemars@0.8.22  MIT  https://crates.io/api/v1/crates/schemars/0.8.22/download
+pkg:cargo/schemars_derive@0.8.22  MIT  https://crates.io/api/v1/crates/schemars_derive/0.8.22/download
+pkg:cargo/scopeguard@1.2.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/scopeguard/1.2.0/download
+pkg:cargo/selectors@0.41.0  MPL-2.0  https://crates.io/api/v1/crates/selectors/0.41.0/download
+pkg:cargo/semver@1.0.28  MIT OR Apache-2.0  https://crates.io/api/v1/crates/semver/1.0.28/download
+pkg:cargo/serde-untagged@0.1.9  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde-untagged/0.1.9/download
+pkg:cargo/serde@1.0.230  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde/1.0.230/download
+pkg:cargo/serde_core@1.0.230  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_core/1.0.230/download
+pkg:cargo/serde_derive@1.0.230  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_derive/1.0.230/download
+pkg:cargo/serde_derive_internals@0.29.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_derive_internals/0.29.1/download
+pkg:cargo/serde_json@1.0.157  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_json/1.0.157/download
+pkg:cargo/serde_repr@0.1.21  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_repr/0.1.21/download
+pkg:cargo/serde_spanned@1.1.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_spanned/1.1.3/download
+pkg:cargo/serde_with@3.25.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_with/3.25.0/download
+pkg:cargo/serde_with_macros@3.25.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serde_with_macros/3.25.0/download
+pkg:cargo/serialize-to-javascript-impl@0.1.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serialize-to-javascript-impl/0.1.2/download
+pkg:cargo/serialize-to-javascript@0.1.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/serialize-to-javascript/0.1.2/download
+pkg:cargo/servo_arc@0.5.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/servo_arc/0.5.0/download
+pkg:cargo/sha2@0.11.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/sha2/0.11.3/download
+pkg:cargo/shlex@2.0.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/shlex/2.0.1/download
+pkg:cargo/simd-adler32@0.3.10  MIT  https://crates.io/api/v1/crates/simd-adler32/0.3.10/download
+pkg:cargo/siphasher@1.0.5  MIT OR Apache-2.0  https://crates.io/api/v1/crates/siphasher/1.0.5/download
+pkg:cargo/slab@0.4.12  MIT  https://crates.io/api/v1/crates/slab/0.4.12/download
+pkg:cargo/smallvec@1.16.6  MIT OR Apache-2.0  https://crates.io/api/v1/crates/smallvec/1.16.6/download
+pkg:cargo/socket2@0.6.7  MIT OR Apache-2.0  https://crates.io/api/v1/crates/socket2/0.6.7/download
+pkg:cargo/stable_deref_trait@1.2.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/stable_deref_trait/1.2.1/download
+pkg:cargo/static_vcruntime@3.0.0  MIT OR Apache-2.0 OR Zlib  https://crates.io/api/v1/crates/static_vcruntime/3.0.0/download
+pkg:cargo/string_cache@0.11.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/string_cache/0.11.0/download
+pkg:cargo/string_cache_codegen@0.11.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/string_cache_codegen/0.11.2/download
+pkg:cargo/strsim@0.11.1  MIT  https://crates.io/api/v1/crates/strsim/0.11.1/download
+pkg:cargo/syn@2.0.119  MIT OR Apache-2.0  https://crates.io/api/v1/crates/syn/2.0.119/download
+pkg:cargo/syn@3.0.10  MIT OR Apache-2.0  https://crates.io/api/v1/crates/syn/3.0.10/download
+pkg:cargo/sync_wrapper@1.0.3  Apache-2.0  https://crates.io/api/v1/crates/sync_wrapper/1.0.3/download
+pkg:cargo/synstructure@0.14.0  MIT  https://crates.io/api/v1/crates/synstructure/0.14.0/download
+pkg:cargo/tao-macros@0.1.4  MIT OR Apache-2.0  https://crates.io/api/v1/crates/tao-macros/0.1.4/download
+pkg:cargo/tao@0.38.0  Apache-2.0  https://crates.io/api/v1/crates/tao/0.38.0/download
+pkg:cargo/tauri-build@2.8.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri-build/2.8.1/download
+pkg:cargo/tauri-codegen@2.8.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri-codegen/2.8.1/download
+pkg:cargo/tauri-macros@2.8.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri-macros/2.8.1/download
+pkg:cargo/tauri-runtime-wry@2.14.0  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri-runtime-wry/2.14.0/download
+pkg:cargo/tauri-runtime@2.13.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri-runtime/2.13.1/download
+pkg:cargo/tauri-utils@2.11.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri-utils/2.11.1/download
+pkg:cargo/tauri-winres@0.3.7  MIT  https://crates.io/api/v1/crates/tauri-winres/0.3.7/download
+pkg:cargo/tauri@2.13.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/tauri/2.13.1/download
+pkg:cargo/tendril@0.5.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/tendril/0.5.1/download
+pkg:cargo/thiserror-impl@1.0.69  MIT OR Apache-2.0  https://crates.io/api/v1/crates/thiserror-impl/1.0.69/download
+pkg:cargo/thiserror-impl@2.0.21  MIT OR Apache-2.0  https://crates.io/api/v1/crates/thiserror-impl/2.0.21/download
+pkg:cargo/thiserror@1.0.69  MIT OR Apache-2.0  https://crates.io/api/v1/crates/thiserror/1.0.69/download
+pkg:cargo/thiserror@2.0.21  MIT OR Apache-2.0  https://crates.io/api/v1/crates/thiserror/2.0.21/download
+pkg:cargo/time-core@0.1.9  MIT OR Apache-2.0  https://crates.io/api/v1/crates/time-core/0.1.9/download
+pkg:cargo/time-macros@0.2.32  MIT OR Apache-2.0  https://crates.io/api/v1/crates/time-macros/0.2.32/download
+pkg:cargo/time@0.3.55  MIT OR Apache-2.0  https://crates.io/api/v1/crates/time/0.3.55/download
+pkg:cargo/tinystr@0.8.5  Unicode-3.0  https://crates.io/api/v1/crates/tinystr/0.8.5/download
+pkg:cargo/tokio-util@0.7.20  MIT  https://crates.io/api/v1/crates/tokio-util/0.7.20/download
+pkg:cargo/tokio@1.54.2  MIT  https://crates.io/api/v1/crates/tokio/1.54.2/download
+pkg:cargo/toml@1.2.3+spec-1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/download
+pkg:cargo/toml_datetime@1.1.3+spec-1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/download
+pkg:cargo/toml_edit@0.25.21+spec-1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/download
+pkg:cargo/toml_parser@1.1.7+spec-1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/toml_parser/1.1.7+spec-1.1.0/download
+pkg:cargo/toml_writer@1.2.0+spec-1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/toml_writer/1.2.0+spec-1.1.0/download
+pkg:cargo/tower-http@0.6.11  MIT  https://crates.io/api/v1/crates/tower-http/0.6.11/download
+pkg:cargo/tower-layer@0.3.3  MIT  https://crates.io/api/v1/crates/tower-layer/0.3.3/download
+pkg:cargo/tower-service@0.3.3  MIT  https://crates.io/api/v1/crates/tower-service/0.3.3/download
+pkg:cargo/tower@0.5.3  MIT  https://crates.io/api/v1/crates/tower/0.5.3/download
+pkg:cargo/tracing-core@0.1.37  MIT  https://crates.io/api/v1/crates/tracing-core/0.1.37/download
+pkg:cargo/tracing@0.1.45  MIT  https://crates.io/api/v1/crates/tracing/0.1.45/download
+pkg:cargo/tray-icon@0.27.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/tray-icon/0.27.0/download
+pkg:cargo/try-lock@0.2.5  MIT  https://crates.io/api/v1/crates/try-lock/0.2.5/download
+pkg:cargo/typeid@1.0.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/typeid/1.0.3/download
+pkg:cargo/typenum@1.20.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/typenum/1.20.1/download
+pkg:cargo/unicode-ident@1.0.27  (MIT OR Apache-2.0) AND Unicode-3.0  https://crates.io/api/v1/crates/unicode-ident/1.0.27/download
+pkg:cargo/unicode-segmentation@1.14.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/unicode-segmentation/1.14.0/download
+pkg:cargo/url@2.5.9  MIT OR Apache-2.0  https://crates.io/api/v1/crates/url/2.5.9/download
+pkg:cargo/urlpattern@0.6.0  MIT  https://crates.io/api/v1/crates/urlpattern/0.6.0/download
+pkg:cargo/utf8_iter@1.1.0  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/utf8_iter/1.1.0/download
+pkg:cargo/utf_types@1.0.0  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/utf_types/1.0.0/download
+pkg:cargo/uuid@1.29.3  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/uuid/1.29.3/download
+pkg:cargo/version_check@0.9.5  MIT OR Apache-2.0  https://crates.io/api/v1/crates/version_check/0.9.5/download
+pkg:cargo/vswhom-sys@0.1.3  MIT  https://crates.io/api/v1/crates/vswhom-sys/0.1.3/download
+pkg:cargo/vswhom@0.1.0  MIT  https://crates.io/api/v1/crates/vswhom/0.1.0/download
+pkg:cargo/walkdir@2.5.1  Unlicense OR MIT  https://crates.io/api/v1/crates/walkdir/2.5.1/download
+pkg:cargo/want@0.3.2  MIT  https://crates.io/api/v1/crates/want/0.3.2/download
+pkg:cargo/web-time@1.1.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/web-time/1.1.0/download
+pkg:cargo/web_atoms@0.3.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/web_atoms/0.3.0/download
+pkg:cargo/webview2-com-macros@0.8.1  MIT  https://crates.io/api/v1/crates/webview2-com-macros/0.8.1/download
+pkg:cargo/webview2-com-sys@0.39.1  MIT  https://crates.io/api/v1/crates/webview2-com-sys/0.39.1/download
+pkg:cargo/webview2-com@0.39.1  MIT  https://crates.io/api/v1/crates/webview2-com/0.39.1/download
+pkg:cargo/winapi-util@0.1.11  Unlicense OR MIT  https://crates.io/api/v1/crates/winapi-util/0.1.11/download
+pkg:cargo/window-vibrancy@0.8.1  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/window-vibrancy/0.8.1/download
+pkg:cargo/windows-collections@0.3.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-collections/0.3.2/download
+pkg:cargo/windows-core@0.62.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-core/0.62.2/download
+pkg:cargo/windows-future@0.3.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-future/0.3.2/download
+pkg:cargo/windows-implement@0.60.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-implement/0.60.2/download
+pkg:cargo/windows-interface@0.59.3  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-interface/0.59.3/download
+pkg:cargo/windows-link@0.101.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-link/0.101.0/download
+pkg:cargo/windows-link@0.2.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-link/0.2.1/download
+pkg:cargo/windows-numerics@0.3.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-numerics/0.3.1/download
+pkg:cargo/windows-result@0.4.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-result/0.4.1/download
+pkg:cargo/windows-strings@0.5.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-strings/0.5.1/download
+pkg:cargo/windows-sys@0.101.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-sys/0.101.0/download
+pkg:cargo/windows-sys@0.45.0  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-sys/0.45.0/download
+pkg:cargo/windows-sys@0.61.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-sys/0.61.2/download
+pkg:cargo/windows-targets@0.42.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-targets/0.42.2/download
+pkg:cargo/windows-threading@0.2.1  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-threading/0.2.1/download
+pkg:cargo/windows-version@0.1.7  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows-version/0.1.7/download
+pkg:cargo/windows@0.62.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows/0.62.2/download
+pkg:cargo/windows_x86_64_gnu@0.42.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows_x86_64_gnu/0.42.2/download
+pkg:cargo/windows_x86_64_msvc@0.42.2  MIT OR Apache-2.0  https://crates.io/api/v1/crates/windows_x86_64_msvc/0.42.2/download
+pkg:cargo/winnow@1.0.5  MIT  https://crates.io/api/v1/crates/winnow/1.0.5/download
+pkg:cargo/winreg@0.56.0  MIT  https://crates.io/api/v1/crates/winreg/0.56.0/download
+pkg:cargo/writeable@0.6.4  Unicode-3.0  https://crates.io/api/v1/crates/writeable/0.6.4/download
+pkg:cargo/wry@0.58.2  Apache-2.0 OR MIT  https://crates.io/api/v1/crates/wry/0.58.2/download
+pkg:cargo/yoke-derive@0.8.4  Unicode-3.0  https://crates.io/api/v1/crates/yoke-derive/0.8.4/download
+pkg:cargo/yoke@0.8.4  Unicode-3.0  https://crates.io/api/v1/crates/yoke/0.8.4/download
+pkg:cargo/zerofrom-derive@0.1.8  Unicode-3.0  https://crates.io/api/v1/crates/zerofrom-derive/0.1.8/download
+pkg:cargo/zerofrom@0.1.8  Unicode-3.0  https://crates.io/api/v1/crates/zerofrom/0.1.8/download
+pkg:cargo/zerotrie@0.2.5  Unicode-3.0  https://crates.io/api/v1/crates/zerotrie/0.2.5/download
+pkg:cargo/zerovec-derive@0.11.7  Unicode-3.0  https://crates.io/api/v1/crates/zerovec-derive/0.11.7/download
+pkg:cargo/zerovec@0.11.9  Unicode-3.0  https://crates.io/api/v1/crates/zerovec/0.11.9/download
+pkg:cargo/zlib-rs@0.6.10  Zlib  https://crates.io/api/v1/crates/zlib-rs/0.6.10/download
+pkg:cargo/zmij@1.0.23  MIT  https://crates.io/api/v1/crates/zmij/1.0.23/download
+pkg:npm/%40biomejs/biome@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz
+pkg:npm/%40biomejs/cli-android-arm64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-android-x64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-darwin-arm64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-darwin-x64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-linux-arm64-musl@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.11.tgz
+pkg:npm/%40biomejs/cli-linux-arm64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-linux-x64-musl@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.11.tgz
+pkg:npm/%40biomejs/cli-linux-x64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-win32-arm64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.11.tgz
+pkg:npm/%40biomejs/cli-win32-x64@2.6.11  MIT OR Apache-2.0  https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.11.tgz
+pkg:npm/%40fontsource-variable/inter@5.3.2  OFL-1.1  https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz
+pkg:npm/%40oxc-project/types@0.163.0  MIT  https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz
+pkg:npm/%40rolldown/binding-android-arm-eabi@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz
+pkg:npm/%40rolldown/binding-android-arm64@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz
+pkg:npm/%40rolldown/binding-darwin-arm64@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz
+pkg:npm/%40rolldown/binding-darwin-x64@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz
+pkg:npm/%40rolldown/binding-freebsd-x64@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-arm64-musl@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-x64-gnu@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.5.1.tgz
+pkg:npm/%40rolldown/binding-linux-x64-musl@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.5.1.tgz
+pkg:npm/%40rolldown/binding-openharmony-arm64@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.5.1.tgz
+pkg:npm/%40rolldown/binding-wasm32-wasi@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.5.1.tgz
+pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.5.1.tgz
+pkg:npm/%40rolldown/binding-win32-x64-msvc@1.5.1  MIT  https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.5.1.tgz
+pkg:npm/%40rolldown/pluginutils@1.1.2  MIT  https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz
+pkg:npm/%40tauri-apps/cli-darwin-arm64@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-darwin-arm64/-/cli-darwin-arm64-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-darwin-x64@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-darwin-x64/-/cli-darwin-x64-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-linux-arm-gnueabihf@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-linux-arm-gnueabihf/-/cli-linux-arm-gnueabihf-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-linux-arm64-gnu@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-gnu/-/cli-linux-arm64-gnu-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-linux-arm64-musl@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-linux-riscv64-gnu@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-linux-riscv64-gnu/-/cli-linux-riscv64-gnu-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-linux-x64-gnu@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-linux-x64-gnu/-/cli-linux-x64-gnu-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-linux-x64-musl@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-linux-x64-musl/-/cli-linux-x64-musl-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-win32-arm64-msvc@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-win32-arm64-msvc/-/cli-win32-arm64-msvc-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-win32-ia32-msvc@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-win32-ia32-msvc/-/cli-win32-ia32-msvc-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli-win32-x64-msvc@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli-win32-x64-msvc/-/cli-win32-x64-msvc-2.13.1.tgz
+pkg:npm/%40tauri-apps/cli@2.13.1  Apache-2.0 OR MIT  https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.13.1.tgz
+pkg:npm/%40types/react-dom@19.3.0  MIT  https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz
+pkg:npm/%40types/react@19.3.4  MIT  https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz
+pkg:npm/%40typescript/typescript-aix-ppc64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-darwin-arm64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-darwin-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-freebsd-arm64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-freebsd-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-arm64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-arm@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-loong64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-mips64el@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-ppc64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-riscv64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-s390x@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.0.2.tgz
+pkg:npm/%40typescript/typescript-linux-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-netbsd-arm64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-netbsd-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-openbsd-arm64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-openbsd-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-sunos-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-win32-arm64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.0.2.tgz
+pkg:npm/%40typescript/typescript-win32-x64@7.0.2  Apache-2.0  https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.0.2.tgz
+pkg:npm/csstype@3.2.4  MIT  https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz
+pkg:npm/detect-libc@2.1.2  Apache-2.0  https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz
+pkg:npm/fdir@6.5.0  MIT  https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz
+pkg:npm/fsevents@2.3.3  MIT  https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz
+pkg:npm/lightningcss-android-arm64@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz
+pkg:npm/lightningcss-darwin-arm64@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz
+pkg:npm/lightningcss-darwin-x64@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz
+pkg:npm/lightningcss-freebsd-x64@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz
+pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz
+pkg:npm/lightningcss-linux-arm64-gnu@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz
+pkg:npm/lightningcss-linux-arm64-musl@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz
+pkg:npm/lightningcss-linux-x64-gnu@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz
+pkg:npm/lightningcss-linux-x64-musl@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz
+pkg:npm/lightningcss-win32-arm64-msvc@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz
+pkg:npm/lightningcss-win32-x64-msvc@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz
+pkg:npm/lightningcss@1.33.0  MPL-2.0  https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz
+pkg:npm/nanoid@3.3.20  MIT  https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz
+pkg:npm/napi-windows-process-start-time@0.1.0  MIT  https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz
+pkg:npm/picocolors@1.1.1  ISC  https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz
+pkg:npm/picomatch@4.0.7  MIT  https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz
+pkg:npm/postcss@8.5.35  MIT  https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz
+pkg:npm/react-dom@19.3.1  MIT  https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz
+pkg:npm/react@19.3.1  MIT  https://registry.npmjs.org/react/-/react-19.3.1.tgz
+pkg:npm/rolldown@1.5.1  MIT  https://registry.npmjs.org/rolldown/-/rolldown-1.5.1.tgz
+pkg:npm/scheduler@0.28.0  MIT  https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz
+pkg:npm/source-map-js@1.3.0  BSD-3-Clause  https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz
+pkg:npm/tinyglobby@0.2.17  MIT  https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz
+pkg:npm/typescript@7.0.2  Apache-2.0  https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz
+pkg:npm/vite@8.4.4  MIT  https://registry.npmjs.org/vite/-/vite-8.4.4.tgz
+
+React, React DOM and Scheduler
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Inter Variable
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

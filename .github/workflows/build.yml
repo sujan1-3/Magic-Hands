@@ -1,0 +1,84 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+      - run: rustup show active-toolchain
+      - run: npm ci
+      - run: npm run check
+      - run: npm run desktop:build
+      - name: Check the executable and lockfiles
+        shell: pwsh
+        run: |
+          if ((Get-Item target/debug/magichands.exe -ErrorAction Stop).Length -lt 1) {
+            throw "Empty executable"
+          }
+          git diff --exit-code -- Cargo.lock package-lock.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: magichands-windows-debug
+          path: target/debug/magichands.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  android:
+    name: Android ARM64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Prepare SDK and Rust target
+        run: |
+          rustup show active-toolchain
+          rustup target add aarch64-linux-android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0" "build-tools;37.0.0" "ndk;30.0.16248370"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run android:init
+      - run: npm run android:build
+      - name: Verify APK contents and lockfiles
+        run: |
+          apk=$(find apps/desktop/gen/android/app/build/outputs/apk -name '*debug*.apk' -print -quit)
+          test -s "$apk"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/files.txt"
+          grep -Fx 'lib/arm64-v8a/libmagichands_app.so' "$RUNNER_TEMP/files.txt"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify "$apk"
+          git diff --exit-code -- Cargo.lock package-lock.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: magichands-android-debug
+          path: apps/desktop/gen/android/app/build/outputs/apk/**/*debug*.apk
+          if-no-files-found: error
+          retention-days: 7
