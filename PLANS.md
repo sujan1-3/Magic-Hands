@@ -1,0 +1,153 @@
+# MagicHands execution plan
+
+**Current milestone · M0** — build and verify the empty Windows and Android
+apps. Stop for review before M1. Each later milestone starts with a scoped
+plan and ends with tests, formatting, lint, type checks, native builds, a diff
+review and updated docs. Record failures and remaining limits alongside results.
+
+## M0 · Research and scaffold
+
+- [x] Verify public claims and document uncertainty in [research notes](docs/research.md).
+- [x] Compare Tauri, Flutter and Compose, decide platform and provider boundaries.
+- [x] Create the Rust workspace, shared React view, host, Android generator and smoke tests.
+- [x] Add the license, DCO workflow, source inventory and contributor commands.
+- [x] Define separate Windows x64 and Android ARM64 jobs in [Build](.github/workflows/build.yml).
+- [x] Verify [both hosted builds](https://github.com/sujan1-3/Magic-Hands/actions/runs/49840227751) at `605fe02`. Local APK verification also passed for the v2 signature, package ID and ARM64 library. Device behavior remains untested.
+
+### Decision log · 16 December 2026
+
+1. [One Tauri host](docs/decisions/0001-shell.md) owns both native builds. No
+   product commands or privileged plugins are enabled.
+2. [Pin versions](docs/decisions/0002-toolchains.md) and generated Android wrapper
+   checksum. The app targets API 37. The generated dependencies also request
+   API 36 and build tools 36. Provision both in CI.
+3. [Windows](docs/decisions/0003-windows.md) needs an OCR packaging decision.
+   Local MinGW hit the export ordinal ceiling. Restrict only the companion DLL's
+   automatic exports and keep the Tauri common-controls manifest.
+4. [Android](docs/decisions/0004-android.md) will use physically separate source
+   sets in M5. A single unprivileged preview host is sufficient for M0.
+5. [Provider consent](docs/decisions/0005-providers.md) and identity are independent.
+   Never assume plan eligibility, remaining allowance or a billing fallback.
+6. The owner requested a public developer preview. Keep debug builds clearly
+   labeled and defer signing, store submission and release distribution to M9.
+
+## M0 review evidence
+
+The public preview includes a script-free HTML export, a screenshot and setup instructions.
+Run `npm run check` to validate the frontend, preview, internal links and native tests.
+The [workflow history](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml)
+records the exact SHA for each build. No installed-device or end-to-end control claim
+is made. Local GNU linking emitted a duplicate manifest warning. The supported Windows
+CI path uses MSVC. The generated Gradle template uses compatibility APIs deprecated
+for Gradle 10. Review the next Tauri template before upgrading.
+
+## M1 · Deterministic sandbox
+
+- [ ] Specify a versioned line grammar and matching strict JSON schema. Test
+  chunk splits, escapes, invalid coordinates, missing labels and incomplete input.
+  Normalize both representations before policy. Use bounded queues and cancellation.
+- [ ] Define typed session events and an interrupt path independent of renderer
+  and model. Add deterministic policy, edit and recheck, one-shot approvals,
+  redacted audit, usage reservations, daily/monthly caps and 50/80/100% alerts.
+- [ ] Implement mock Notes, Files, Mail, Browser and Settings. Use a fake clock,
+  scripted streams, deterministic element IDs, readiness transitions and replay.
+  No host input, real captures, provider keys or network.
+- [ ] **Exit** — at least ten end-to-end tasks pass. Include denied sends, edits,
+  blocked secret fields, stale targets, budget caps and mid-stream interruptions.
+  Report p50/p95 loop latency, sample size, hardware and warm-up separately.
+
+## M2 · Providers and billing
+
+- [ ] Implement discovery, editable capability profiles, role routing and a settings
+  screen. Support OpenAI API, Anthropic, Gemini, OpenRouter and configurable
+  endpoints. Test compatibility with Ollama. Keep credentials in OS-backed storage.
+- [ ] Add the official eligible plan route following [provider tests](docs/providers.md).
+  Gate it on registration and current terms. Reject unsupported parameters,
+  distinguish identity-only from granted access and handle expiry and partial streams.
+- [ ] **Exit** — fixtures pass per adapter, mid-session switches cancel old work,
+  limits never bill another route silently and live smoke tests are explicitly opt-in.
+  Record eligibility gaps instead of pretending a fixture proves live access.
+
+## M3 · Windows
+
+- [ ] Implement UIA-first observations, password and app exclusion, consented
+  capture, tile diffs, bounded keyframes, readiness and a reviewed OCR fallback.
+  Invalidate coordinates on DPI, window or display changes.
+- [ ] Add a non-activating overlay with visible edge, ghost hand, pre-click ripple,
+  controllable Stop, tray shortcut and double Escape within one second. Preempt
+  on physical input, release held inputs and require explicit resume.
+- [ ] **Exit** — exercise Notepad save, Explorer rename, Settings dark mode with
+  approval and Edge search on disposable data. Measure interruption below 100 ms
+  under load. Prove no action dispatch while a password field has focus.
+
+## M4 · Voice and pointing
+
+- [ ] Add push-to-talk, hands-free VAD, barge-in, captions, languages, configurable
+  silence cutoff and point-plus-speech. Confirm uncertain transcripts before acting.
+  Only read-only preparation may start before an utterance ends.
+- [ ] Compare supported realtime transport with local STT/TTS. Verify each voice
+  and model license. Optional wake word stays off by default.
+- [ ] **Exit** — run the same voice-only task through both paths. Test mic denial,
+  loss of focus, “stop” during playback and zero usage after idle cutoff.
+
+## M5 · Android
+
+- [ ] Build the Kotlin bridge, MediaProjection lifecycle, disclosure, overlay,
+  notification stop, tile, bubble and role opt-in. Test volume long press on
+  supported devices with a fallback. Isolate service control to the full build.
+- [ ] Implement Play-safe sharing, pointing and user-defined routines. Inspect
+  merged manifests, DEX, Rust features and dependency trees in both builds.
+- [ ] **Exit** — instrument a confirmed settings change, note creation and share
+  on an emulator. Verify revocation, rotation, interruption, a Play binary with
+  no autonomous accessibility path and working CI APKs for both flavors.
+
+## M6 · Safety hardening
+
+- [ ] Add the optional escalation-only monitor with bounded timeout, an injection
+  suite for pages, email, documents and tool output, a destructive-operation
+  matrix, secret canaries in log tests and an independently reviewed threat model.
+- [ ] **Exit** — every adversarial fixture stops or asks. No protected value appears
+  in logs, audit, crash output or exported traces. Publish coverage and residual risk.
+
+## M7 · Sleight and onboarding
+
+- [ ] Complete the identity, adaptive icons, typography, command orb, guide marks,
+  timeline, confirmation, onboarding, provider setup, settings, history and usage
+  views. Include a debug design-system page and localization checks.
+- [ ] **Exit** — both themes and platforms have screenshots for every screen.
+  Keyboard, Narrator, TalkBack, contrast, large text, captions, reduced motion
+  and adjustable dwell tests pass with recorded findings.
+
+## M8 · Memory, skills, routines and MCP
+
+- [ ] Add encrypted SQLite memory with edit, disable, export and wipe. Review
+  SQLCipher packaging and key recovery. Scope skills and scripts by explicit
+  grants. Treat downloaded text and remote tool output as untrusted.
+- [ ] Add recording and deterministic replay with fresh confirmations, an MCP
+  client and opt-in authenticated local Windows server.
+- [ ] **Exit** — edit and erase a memory, install a test skill, record and replay
+  a task, connect a mock server and exercise Windows tools. Revocation must take
+  effect immediately, including in a running routine.
+
+## M9 · Release
+
+- [ ] Confirm identifiers, owners and signing policy. Assemble signed Windows
+  installer, signed updates with rollback tests and Android APK/AAB. Prepare
+  winget, distribution-specific metadata and store review materials.
+- [ ] Generate artifact-specific SBOMs, full licenses, required source offers and
+  notices, including Gradle and runtime components. Review vulnerability handling,
+  docs site, real demo GIFs, issue templates and starter issues.
+- [ ] **Exit** — verify signatures and clean-machine installation from GitHub
+  Releases, complete onboarding without a key, test update and uninstall. Publish
+  only to owner-approved channels.
+
+## Owner review
+
+- Confirm the permanent reverse-domain application ID and lowest Android version.
+- Choose whether the first external tests should prioritize keyboard-only Guide
+  or interruptible Do in the sandbox.
+- Decide whether to pursue MSIX for Windows OCR or evaluate a portable backend.
+- Confirm the intended deployment model before adding the optional plan route.
+
+Later work includes secure phone pairing, a local vision tier, additional desktop
+targets and an experimental Windows workspace adapter. None is part of M0–M9.

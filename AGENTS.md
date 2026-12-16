@@ -23,6 +23,10 @@ JDK 17, the SDK and NDK in README.md. Keep the Rust and npm lockfiles committed.
 | `rustup target add aarch64-linux-android` | Add the Rust target for this checkout |
 | `npm run android:init` / `npm run android:build` | Generate the native host, then build the debug APK |
 
+After changing the shared view run `npm run preview:export` and verify `npm run preview:check`.
+After dependency updates run `npm run inventory`. Use the Tauri common-controls
+manifest on Windows. Removing it to silence a local MinGW warning can break startup.
+
 Run commands separately and stop on errors. Use `npm run build` before standalone
 Rust checks that embed web assets. For UI-only work use `npm run lint:ui`,
 `npm run test:ui` and `npm run build`. Review `git diff --check`, staged files and
