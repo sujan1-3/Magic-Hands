@@ -1,10 +1,13 @@
 # Privacy
 
-M1 embeds its assets and a Rust WebAssembly module with no host imports.
-The standalone sandbox keeps drafts, scripts and usage in memory. Only a
-user-initiated export saves a redacted audit file. Clearing that log leaves
-the visible desktop and counters intact. Reloading clears the session. The app
-has no telemetry, provider requests, microphone or capture integration.
+The standalone sandbox embeds its assets and a Rust WebAssembly module with no host imports. It keeps drafts, scripts and simulated usage in memory. Only an explicit audit export saves a redacted log. Reloading clears this session. There is no MagicHands server, telemetry, microphone or screen capture.
+
+In a packaged build, [Models](providers.md) lets you connect to a provider. Discovery sends the selected service a request with that route’s credentials, if any. Sign-in uses the system browser. Generation sends the text you submit and the sandbox instructions to the selected endpoint. It does not send your audit, files, real screen or clipboard. Providers and upstream routers may log or retain requests and may charge for cancelled work. Check their terms and use fictional data.
+
+Keys pass from the password field to the native host when saved. Windows uses user-bound DPAPI ciphertext in the app data folder. Android uses Keystore-backed encryption in private app storage. Stored secrets are never returned to the UI. Use **Forget** for each API route or **Sign out** for plan tokens before removing the app. The plan registration and identity binding remain after sign-out. Deleting the Windows executable alone leaves app data in place.
+
+Native webview storage keeps non-secret model choices, endpoint URLs, capability settings, estimates and limits. Avoid secrets in URLs, model names or prompts. Clear app data to reset local preferences. This does not revoke a provider credential.
+
 Installing dependencies and running
 a development server involve normal developer tooling and loopback networking.
 The generated Android debug manifest includes internet and local-network

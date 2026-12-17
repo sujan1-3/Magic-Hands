@@ -2,7 +2,7 @@
 
 Start with the [offline preview](docs/preview.html) or [run the UI](README.md#run-from-source).
 We welcome focused fixes, accessibility reports and corrections to the setup guide.
-M1 runs an offline scripted simulation. Please discuss new native permissions,
+M2 adds [opt-in text providers](docs/providers.md) to the sandbox. Please discuss new native permissions,
 provider code or large dependencies in an issue before implementing them.
 
 ## A first pull request

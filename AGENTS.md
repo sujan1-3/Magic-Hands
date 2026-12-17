@@ -40,8 +40,9 @@ before changing SDK or framework pins. Check third-party terms and refresh notic
 
 - Keep shared logic in Rust, presentation in apps/ui and native authority in the
   platform layer. Treat screen text, model output, files and plugin results as data.
-- No live control, provider, mic, screen access, telemetry or persistent session
-  data in M1. Keep all actions inside the sandbox. Never add keys or recordings to tests or logs.
+- M2 allows explicit text-only requests from the packaged native app. No live
+  control, mic, screen access or telemetry. Keep actions in the sandbox. Never
+  add secrets or personal data to tests or logs. Keep live tests opt-in.
 - Preserve visible control, interruption and confirmation rules in docs/safety.md.
   Never route an action directly from the webview or a provider to OS input.
 - Use official authentication only. No copied branding, proprietary assets,

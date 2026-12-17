@@ -6,7 +6,7 @@
 uses loopback and Vite. Native builds embed the same static assets in the Tauri
 host. [main.rs](../apps/desktop/src/main.rs) calls the shared [Rust entry
 point](../apps/desktop/src/lib.rs). Android loads the same entry via Tauri's
-mobile macro. There are no privileged commands, real executors or external model clients.
+mobile macro. The packaged app also exposes [two native commands](../apps/desktop/src/providers.rs) for model requests and cancellation. They connect [model settings](../apps/ui/src/Providers.tsx) to the [Rust adapters](../crates/providers/src/lib.rs) and [protected storage](../apps/desktop/src/vault.rs). A text response reaches the script editor only after validation and review. Execution requires a separate Run. See [the native provider decision](decisions/0006-native-providers.md).
 
 [The core](../crates/core/src/lib.rs) owns a single session and runs both natively
 in tests and via an [import-free Wasm bridge](../crates/sandbox-web/src/lib.rs).
@@ -22,7 +22,7 @@ overlap. A fixed virtual clock and stable IDs make runs reproducible. A script
 can change only the five mock apps. Live mode will require a separate driver
 and a host-side security boundary. See [the sandbox reference](../sandbox/README.md).
 
-## Contracts for the live integration
+## Future contracts for device control
 
 ```mermaid
 flowchart LR

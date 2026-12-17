@@ -1,6 +1,6 @@
 # MagicHands execution plan
 
-**Current milestone · M2** — add opt-in model providers for sandbox tasks. Each later milestone starts with a scoped
+**Current milestone · M2** — opt-in model providers for sandbox tasks. Each later milestone starts with a scoped
 plan and ends with tests, formatting, lint, type checks, native builds, a diff
 review and updated docs. Record failures and remaining limits alongside results.
 
@@ -80,15 +80,23 @@ Execution order for M1
 3. Connect a native model planner to the sandbox through explicit proposal review.
 4. Test fixtures, switching, sign-in boundaries and opt-in local inference. Check both hosted builds. Stop before M3.
 
-- [ ] Implement discovery, editable capability profiles, role routing and a settings
+- [x] Implement discovery, editable capability profiles, role routing and a settings
   screen. Support OpenAI API, Anthropic, Gemini, OpenRouter and configurable
   endpoints. Test compatibility with Ollama. Keep credentials in OS-backed storage.
-- [ ] Add the official eligible plan route following [provider tests](docs/providers.md).
+- [x] Add the official eligible plan route following [provider tests](docs/providers.md).
   Gate it on registration and current terms. Reject unsupported parameters,
   distinguish identity-only from granted access and handle expiry and partial streams.
-- [ ] **Exit** — fixtures pass per adapter, mid-session switches cancel old work,
+- [x] **Exit** — fixtures pass per adapter, mid-session switches cancel old work,
   limits never bill another route silently and live smoke tests are explicitly opt-in.
   Record eligibility gaps instead of pretending a fixture proves live access.
+
+### M2 delivery notes · 17 December 2026
+
+- [Provider guide](docs/providers.md) and [native boundary](docs/decisions/0006-native-providers.md). Packaged apps support three text roles. The HTML and dev windows retain a no-key example. The sandbox still requires an explicit Run.
+- Local Windows checks passed with 33 Rust tests, 8 Node tests and offline Chromium tests at desktop and phone sizes. Windows user DPAPI round-trip and independent session registrations passed. MinGW still warns about a duplicate resource manifest.
+- Live Ollama discovery and the opt-in smoke test saved the example note. The Windows UI caught a model omitting the readiness wait. The reviewed script now includes that wait and a regression test checks both variants. The repeated Windows run completed 5/5 steps.
+- Protocol tests cover six adapters. Only the Ollama fixture comes from live inference. Cloud examples are synthetic. No paid API calls or live ChatGPT login, token rotation or revocation were tested. Android needs a device check for its keystore and browser callback.
+- Verify the public commit in [Build](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml). Stop for review before M3.
 
 ## M3 · Windows
 
@@ -166,9 +174,9 @@ Execution order for M1
 ## Owner review
 
 - Confirm the permanent reverse-domain application ID and lowest Android version.
-- Prioritize the first provider adapter and user testing after M1.
+- Review native provider UX and the remaining live-account and device checks.
 - Decide whether to pursue MSIX for Windows OCR or evaluate a portable backend.
-- Confirm the intended deployment model before adding the optional plan route.
+- Recheck plan eligibility and branding before distributing a signed release.
 
 Later work includes secure phone pairing, a local vision tier, additional desktop
 targets and an experimental Windows workspace adapter. None is part of M0–M9.

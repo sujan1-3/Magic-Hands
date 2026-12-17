@@ -3,8 +3,9 @@
 [![Windows and Android builds](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-7758df)](LICENSE)
 
-**Watch an agent work across five virtual apps. Interrupt a task, edit a draft
-or deny an action before it happens.**
+**Give a local or hosted AI a task. Review its plan, then watch it work across five virtual apps.** You can edit a draft, deny an action or stop a run without changing your real desktop.
+
+[**Try a live model**](docs/providers.md) · [Windows and Android builds](docs/getting-started.md#try-a-ci-build) · [Model adapters](crates/providers/src/adapter.rs)
 
 [**Download the interactive sandbox**](https://github.com/sujan1-3/Magic-Hands/raw/refs/heads/main/docs/preview.html) · [Write a script](sandbox/README.md#write-a-custom-task) · [Build from source](#run-from-source) · [Contribute](CONTRIBUTING.md)
 
@@ -22,10 +23,15 @@ source, choose **Download raw file** on [the file page](docs/preview.html).
 3. Run **Try a protected field** to see a blocked action. Press **Reset** to restore the initial state.
 4. Choose **Custom script** and modify the sample. See the [task guide](sandbox/README.md) for every command, target, budget and interruption control.
 
-**Milestone 1 uses a scripted model.** A local text matcher suggests one of
-eleven task templates or a custom script. You choose when to run it. The agent
-changes in-memory apps, checks the result and reports what happened. Live model
-providers, voice, screen capture and real device control are future work.
+## Use a model in the native app
+
+1. [Download a debug build](docs/getting-started.md#try-a-ci-build) or build from source. With [Ollama](https://ollama.com/) running and a text model installed, open **Models → Discover models**. The default endpoint is `http://127.0.0.1:11434/v1`.
+2. Select a model and try the prefilled **Bring tea** task. Review the destination, check **Send this text**, then choose **Generate plan**.
+3. Read the proposal and usage. Choose **Load into sandbox → Run task**. Verify the saved note in Notes. Try another request or change the provider without restarting.
+
+M2 also supports OpenAI API, Anthropic, Gemini, OpenRouter, compatible servers and an optional ChatGPT plan preview for eligible accounts. Hosted services may charge you. Read the [provider guide](docs/providers.md) for setup, credential removal, estimated budgets, role profiles and test coverage.
+
+The HTML preview and dev server run offline scripts. Choose **Models → Load sample into editor** to try a model-shaped response without a connection. The library search matches eleven templates locally on all platforms. All actions remain in memory. Voice, screen capture and real device control are future work.
 
 ## Run from source
 

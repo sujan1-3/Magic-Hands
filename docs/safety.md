@@ -1,6 +1,6 @@
 # Control and safety requirements
 
-M1 runs a closed set of in-memory actions. See [the actual sandbox limits](../sandbox/README.md).
+M2 accepts optional model proposals. Only the reviewed script runs, using a closed set of in-memory actions. See [the actual sandbox limits](../sandbox/README.md).
 The controls below are requirements for later live integrations. Text heuristics
 in the demo can miss sensitive data and can block ordinary numbers. Use fictional data.
 
