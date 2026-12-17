@@ -4,9 +4,9 @@ Model connections work in the [packaged Windows and Android builds](getting-star
 The downloaded HTML, Vite and Tauri development previews offer a sample response only.
 **Models** is separate from the task library search, which always matches local templates.
 
-For real Windows control, use **Windows tasks → Plan with AI**. The [Windows guide](windows.md) explains the separate approval and result checks. This sends your task and instructions for four supported actions to the selected planner. The main **Models** button generates virtual scripts.
+For [Windows control](windows.md), select **Planner → Capabilities & estimated costs → Save profile for planner**. Supervised control sends the goal, previous steps and a fresh tree of the chosen window to this provider after consent. A reduced image requires a vision profile and explicit opt-in. The ChatGPT plan route is unavailable here. **Four examples → Plan with AI** uses a separate text-only request. The main **Models** button still generates virtual scripts.
 
-For speech, use [Voice](voice.md). Windows speech and the optional loopback Vosk server are independent of model accounts and token budgets.
+[Voice](voice.md) can use local Windows speech, Whisper or Vosk independently of the planner. OpenAI Realtime and Gemini Live each require a matching developer key, model ID, estimated price and separate audio consent.
 
 ## Start with Ollama on Windows
 

@@ -3,7 +3,7 @@
 [![Windows and Android builds](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-7758df)](LICENSE)
 
-**Ask AI to save a real Notepad note on Windows, or experiment in five virtual apps on Windows, Android and the web.** Review the plan first. You decide whether it runs.
+**Ask MagicHands to show you a control or step through a task in a Windows app.** Type a request or dictate it, review the target, then approve each change in a native dialog. You can also experiment offline in five virtual apps.
 
 [**Try voice**](docs/voice.md) · [**Try Windows tasks**](docs/windows.md) · [**Try a live model**](docs/providers.md) · [Windows and Android builds](docs/getting-started.md#try-a-ci-build) · [Model adapters](crates/providers/src/adapter.rs)
 
@@ -16,19 +16,24 @@ source, choose **Download raw file** on [the file page](docs/preview.html).
 
 ![MagicHands sandbox showing the task library, a Kyoto article in the virtual browser and the activity panel](docs/preview.png)
 
-## Try voice in one minute
+## Try supervised Windows control
 
-1. In the [Windows x64 build](docs/getting-started.md#try-a-ci-build), open **Voice → Hands-free**. With US English speech installed, say **“Save an article”** and pause. Watch the virtual Notes app save the Kyoto travel tips. No model key is needed.
-2. Try **Hold to talk**, or select **Kyoto article** before listening and say **“Run this”**. Say **“Stop”** while listening or press Escape. Silence turns the mic off automatically.
-3. See the [voice guide](docs/voice.md) for spoken replies, optional Vosk realtime captions, Hindi commands, Windows drafts and a reproducible test. On Android and in the HTML preview, open **Voice** to rehearse by typing.
+Use the [Windows x64 developer build](docs/getting-started.md#try-a-ci-build) on a test desktop. This preview needs an interactive Windows 11 session. [Read the validation results](docs/windows.md#acceptance-results) before trying it.
 
-## Try Windows control
+1. Open the [practice worksheet](tests/fixtures/worksheet.html) locally in a clean browser window. In MagicHands, open **Models**, select a [planner](docs/providers.md) such as local Ollama and **Save profile for planner**.
+2. Choose **Windows tasks → Guide**. Ask “Show me the Season field”. Select **Pick window** and switch to the worksheet within five seconds.
+3. Return to MagicHands, check the destination, enable sharing of control names and choose **Review Guide session**. Read the native prompt, switch back to the worksheet and keep your hands still. Guide draws on an overlay. Any physical input during execution stops it.
+4. To try **Do**, start a fresh selection and ask “Enter Spring in the Season field”. Check the exact control and replacement text before approving. Screenshots are off by default. See [Windows instructions and limits](docs/windows.md).
 
-1. Get the [Windows x64 build](docs/getting-started.md#try-a-ci-build) and open **Windows tasks** on Windows 11. Use **Notepad → Review & run** for a quick test with no provider.
-2. For a real AI task, enter “Write a new note in Windows Notepad saying Pack a raincoat.” Choose **Plan with AI**, select a [model](docs/providers.md), consent to sending the text and click **Generate plan**.
-3. Choose **Review Windows action**. Check the text, click **Review & run** and approve the native dialog once. Leave the keyboard and mouse idle. Watch Notepad type and save, then check the verified path in MagicHands.
+![Guide with a sample voice request, one selected control and a local planner](docs/control.png)
 
-Moving the mouse or pressing a key stops the run. The [Windows guide](docs/windows.md) covers File Explorer, Edge, Settings, local capture and limitations. The HTML download is for the virtual sandbox only.
+**No model yet?** Open **Windows tasks → Four examples → Notepad → Review & run** to write a new test note. Check the native prompt first. This example creates a real file.
+
+## Try voice
+
+In **Voice**, hold **Hold to talk** and say “Show me the search box”. Release, edit the final caption and choose **Guide → Review request**. Choose the target in Windows tasks. To ask about a specific control, start with **Point in 5s** and hover it in the other app before you speak.
+
+[Set up local Whisper, Windows speech, Vosk or optional realtime audio](docs/voice.md). Voice cannot approve actions. The Android and HTML previews offer typed sandbox rehearsal only.
 
 ## Your first minute in the sandbox
 

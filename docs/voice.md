@@ -1,31 +1,36 @@
-# Try voice on Windows
+# Speak a Windows task
 
-Use a [packaged Windows x64 build](getting-started.md#try-a-ci-build) and a working microphone. To explore the commands without audio, open **Voice** in the [standalone sandbox](../README.md) or Android app, type a phrase, choose **Check** and review it. The HTML, Android and development previews have text rehearsal only.
+Use a [packaged Windows x64 build](getting-started.md#try-a-ci-build). The HTML, Android and development previews offer typed rehearsal in virtual apps. They have no Windows microphone or control path.
 
 ## Your first voice task
 
-1. Open **Voice**. Leave **Recognition** on **Windows · offline**. You need the installed Windows US English speech recognizer. Opening the panel leaves the microphone off.
-2. Select **Hands-free**, allow microphone access if asked, then wait for **Listening hands-free**. Say **“Save an article”** and pause. Alternatively press and hold **Hold to talk** while speaking, then release. A focused button also accepts Space or Enter.
-3. Watch the virtual Browser copy the Kyoto travel tips. Check **Notes** for **Saved** and the activity list for six verified steps. If the command needs confirmation, check the transcript or edit it and choose **Check** again before confirming.
-4. To point first, choose **Kyoto article** under **Point to**, start listening and say **“Run this”**. The selection expires after one turn. Try **Travel guide** with **“Read this”**. Pointing targets the four named sandbox items only.
-5. For spoken completion messages, select an installed local voice in **Spoken replies** before starting. Captions are the default. With hands-free listening active, start speaking to interrupt playback. Say **“Stop”** to end the session. Press Escape or click **Stop** at any time during capture.
+1. Open [Models](providers.md) and **Save profile for planner**. A local speech engine and a local planner are separate choices. For local testing, choose a trusted loopback Ollama server and installed model.
+2. Open the [worksheet](../tests/fixtures/worksheet.html) from the checkout in Edge. Return to MagicHands and open **Voice**. The microphone starts off. Windows offline speech needs an installed English recognizer. Other options are below.
+3. Hold **Hold to talk** or focus it and hold Space. Say “Show me the Season field”. Release and check the final caption. In **Hands-free**, pause after speaking. Tap the caption to stop capture and edit it. Partial words cannot start a task. Another utterance replaces the draft.
+4. Choose **Guide** or **Do** and **Review request**. This closes capture and opens an editable Windows draft. Use **Pick window** unless you already pointed. Confirm the target, model and data, then follow the [Windows steps](windows.md). Guide only draws. Do needs a separate native approval for every change.
+5. Say “Stop” or “Cancel” while listening. Other phrases, including “approve”, are ordinary text. During a Windows run the mic is off. Move the mouse or press any key to stop. A completed change may remain.
 
-![The voice panel with Kyoto article selected in the Windows UI test fixture](voice.png)
+![Windows dictation with microphone settings and an editable example caption](voice.png)
 
-Use a headset if loudspeaker audio triggers another turn. A level meter shows detected sound. Noise can activate the detector. Silence switches the microphone off after 10 seconds by default. Choose 5, 10, 20 or 30 seconds under **Idle cutoff**. One utterance is limited to about 14 seconds. Stop, focus loss, microphone revocation and closing the panel discard any outstanding recognition result. A Windows action has its own [stop controls](windows.md).
+## Point and speak
 
-## What you can say
+With capture off, select **Point in 5s**. Switch to an app and hover the real control until the countdown ends. Return and check the application, role and name. Start dictation and try “What is this field?” with Guide or “Click this checkbox” with Do. A new utterance clears the old selection. A different window, stale identity, movement or a changed exclusion requires a fresh pick. One selection can start one session.
 
-| English command | Outcome |
-| --- | --- |
-| Save an article, Save the article | Save Kyoto travel tips in virtual Notes |
-| Write a note, Search the web, Read further, Show me | Run the matching sandbox example |
-| Run this, Save this, Read this | Use a matching selected target once |
-| Stop, Cancel | Interrupt voice and pause a running sandbox task |
-| Windows note bring tea, Windows search Kyoto gardens | Offer a draft for separate Windows review |
-| Write a note saying bring tea, Search for Kyoto gardens | Dictate a sandbox value with Vosk or type it, then review |
+Try “Show me how to turn on Bluetooth” in Guide with the Bluetooth settings page open. The overlay can point and explain each step. Taking over ends that session. To continue after navigating, select the new screen. Text formatting depends on the app exposing the relevant controls.
 
-Windows speech listens for the fixed phrases in the [command list](../crates/core/src/voice.rs). It can mistake background speech for a command. A high-confidence final match can start only a fixed, low-risk virtual task. Typed commands, dictated values and low or missing confidence require review. Partial words never start work. A Windows draft needs **Review Windows draft**, **Review & run** and a separate native approval. Saying “approve” grants no permissions.
+## Local Whisper
+
+From a checkout with Python 3.11 or 3.12, use a dedicated directory. This optional setup downloads [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the English [base.en model](https://huggingface.co/Systran/faster-whisper-base.en), both MIT licensed. No weights ship in the app.
+
+```powershell
+$homeDir = Join-Path $env:LOCALAPPDATA "MagicHands-Whisper"
+python -m venv "$homeDir\venv"
+$python = Join-Path $homeDir "venv\Scripts\python.exe"
+& $python -m pip install faster-whisper==1.2.1 websockets==15.0.1
+& $python scripts/whisper-server.py "$homeDir\base.en" --download
+```
+
+Wait for **Verified Whisper base.en ready**. Select **Whisper · local** and enable the loopback audio checkbox. The [server](../scripts/whisper-server.py) verifies all four pinned SHA-256 hashes before loading on CPU. On later starts omit `--download`. An altered file, unexpected file or symlink prevents startup. Whisper returns the final text after the utterance. Use Ctrl+C to stop a local server. Check who is listening before sending any audio to a loopback port.
 
 ## Realtime transcription with Vosk
 
@@ -48,20 +53,37 @@ Expand-Archive -LiteralPath "$voice\$model.zip" -DestinationPath $voice
 & $python scripts/voice-server.py "$voice\$model"
 ```
 
-Wait for **Vosk ready**. In **Voice → Recognition**, choose **Vosk · realtime**. Confirm the language and check the box to allow speech to reach your server. Repeat “Save an article” in hands-free mode. Use Ctrl+C in the server terminal when finished. If port 2700 is already in use, verify the service before sending any audio. MagicHands cannot authenticate another process listening on that port.
+Wait for **Vosk ready**, choose **Vosk · realtime** and enable audio to port 2700. Vosk can stream partial words. Only the final result becomes editable. For Hindi, use the [Hindi model](https://alphacephei.com/vosk/models) and select Hindi feedback. The installed speech model determines recognition. Live Hindi speech has not been verified.
 
-For Hindi, extract [vosk-model-small-hi-0.22](https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip), restart the server with that model directory and choose **हिन्दी · Hindi**. Try “लेख सहेजो”, “नोट लिखो”, “इसे चलाओ” or “रुको”. The language selector changes prompts and replies. The server's loaded model determines transcription. Select a matching installed voice for spoken feedback. Hindi command parsing has automated coverage. Live Hindi transcription remains unverified.
+## Optional realtime speech
 
-## Audio, costs and troubleshooting
+In **Models**, select the matching developer API and **Save key**. In **Voice → Recognition**, choose [OpenAI Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription) or [Gemini Live](https://ai.google.dev/gemini-api/docs/live-api/get-started-websocket). Enter an available transcription or Live model ID without a provider prefix, your estimated USD per audio minute and enable sharing. Model access and billing vary by account. Check [OpenAI prices](https://openai.com/api/pricing/) or [Gemini prices](https://ai.google.dev/gemini-api/docs/pricing) first. Never post a key in a report.
 
-- Windows speech receives a completed utterance in memory. Streaming sends 16 kHz mono PCM to `127.0.0.1:2700` only after speech onset, including up to about 320 ms of buffered lead-in. A short pause ends a hands-free utterance. Idle silence opens no socket and consumes no model tokens. The sandbox footer shows simulated task usage.
-- The app and supplied server do not write speech recordings or transcripts to logs. A reviewed command can populate a sandbox field or a Windows draft. Avoid sensitive text. A separately approved real task can create files or send a search to Bing. Read the [privacy notes](privacy.md).
-- If permission is denied, check Windows microphone privacy settings and the selected input device, then start listening again. If Windows speech cannot start, check the installed US English speech pack or choose Vosk. If Vosk is offline, restart the server or switch routes manually.
-- Speech output uses only voices reported as [local by the browser](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService). Windows and installed voices remain subject to their installed licenses. No voices or weights ship here. The optional [Vosk API](https://github.com/alphacep/vosk-api/blob/master/COPYING) and both listed [models](https://alphacephei.com/vosk/models) use Apache 2.0. The optional [websockets package](https://pypi.org/project/websockets/15.0.1/) uses BSD-3-Clause.
-- There is no background wake word, automatic cloud fallback or voice authorization. See the [design decision](decisions/0008-voice.md) for the detector and provider choices.
+Audio goes to that provider after speech detection, including a short lead-in. The planner may be different. Only the separately reviewed text goes into Windows tasks. MagicHands ignores model replies and tool calls as sources of authorization. The live number estimates input audio from submitted samples. It does not reconcile provider invoices, output charges or token costs. Gemini can produce billable output even if discarded. Use provider-side limits as well.
+
+The idle cutoff can be 5, 10, 20 or 30 seconds. Speech is bounded to about 14 seconds per turn. Focus loss, Stop, tab hiding or closing the panel shuts capture down. With a local playback voice enabled, speech onset interrupts the spoken status prompt. No idle socket, wake word or automatic cloud fallback is used. See [privacy](privacy.md).
 
 ## Reproduce the checks
 
-Run `npm ci` and `npm run check` with the [build prerequisites](getting-started.md). With Python Playwright and Chromium installed, run `python tests/browser.py` to exercise the exported sandbox and simulated capture, denied access, barge-in, Stop, focus loss, delayed results, review and zero idle requests.
+Run `npm run check` and `python tests/browser.py` with Playwright and Chromium installed. The browser test simulates speech and native IPC. The legacy `scripts/voice-smoke.ps1` checks the old Windows grammar and Vosk against a sandbox note only.
 
-For a real two-recognizer test, run the English server above. From a second terminal at the repository root, run `powershell.exe -NoProfile -File scripts/voice-smoke.ps1`. It synthesizes “save an article”, sends the same generated sample through both recognizers and verifies that each saved the virtual note. It removes the temporary PCM file on exit. This opt-in check uses no microphone. Test hardware, accents and noise separately.
+With the English Whisper server running, use `pwsh -NoProfile -File scripts/dictation-smoke.ps1`. This synthesizes eight fixed English samples and checks recognition through the native audio bridge. It deletes temporary PCM files on exit. For an optional paid Gemini check, set `MH_LIVE_MODEL` and configure `GEMINI_API_KEY` locally, then add `-Engine gemini`. OpenAI uses `-Engine openai`, `MH_LIVE_MODEL` and `OPENAI_API_KEY`. The script uses generated speech only. The app uses credentials saved in Models.
+
+For end-to-end tests, verify each transcript before review, inspect the native dialog and check the real app after each step. Repeat five requests per engine, two separate hover requests and one Guide request. Record false proposals and declines. Never count transcription alone as a completed task.
+
+## Observed on Windows 11
+
+On 17 December 2026 the local Whisper test matched all eight generated phrases after case and punctuation normalization. A separate run used generated English speech as the WebView2 audio input, the real speech detector, local Whisper, an editable caption, local Ollama and real Edge controls. No microphone recording or external speech service was involved.
+
+| Generated request | Observed after review |
+| --- | --- |
+| Click the green radio button | Green selected |
+| Click the blue button | Blue section expanded |
+| Click the next button | Route two visible |
+| Click the include lunch checkbox | Lunch checked |
+| Click the red radio button | Initially proposed Green, declined. Red selected after the target check was added. |
+| Show me the season field | Initial arrow missed. After correction, Guide highlighted Season without typing. |
+| Show me this field, pointing at Search | Guide highlighted Search, 4,485 ms |
+| Type summer into this field, pointing at Season | Approved replacement verified as summer, 2,101 ms |
+
+These are single-step local results across development builds. Check [the Windows report](windows.md#acceptance-results) for retries and limits. Protocol tests use simulated OpenAI and Gemini events. A live realtime provider run and physical microphone validation remain open.

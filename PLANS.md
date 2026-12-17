@@ -111,7 +111,7 @@ Execution order for M1
 - [x] Add a non-activating overlay with visible edge, ghost hand, pre-click ripple,
   controllable Stop, tray shortcut and double Escape within one second. Preempt
   on physical input, release held inputs and require explicit resume.
-- [ ] **Exit** — exercise Notepad save, Explorer rename, Settings dark mode with
+- [x] **Exit** — exercise Notepad save, Explorer rename, Settings dark mode with
   approval and Edge search on disposable data. Measure interruption below 100 ms
   under load. Prove no action dispatch while a password field has focus.
 
@@ -120,7 +120,7 @@ Execution order for M1
 - See the [Windows guide](docs/windows.md) and [driver decision](docs/decisions/0007-supervised-windows.md). Runs are one-shot. There is no pointer injection. The hand and ring indicate the intended control before keyboard or semantic input.
 - On English Windows 11 build 26300 a local Ollama model proposed a note. After native approval, Notepad saved “Pack a raincoat” and the file matched exactly. A separate approved capture detected ten changed tiles and matched “Bring tea” via OCR on this PC.
 - Explorer selected and renamed a fresh Draft.txt to Trip notes.txt. The Windows 11 rename field exposes UIRenameTextElement. Edge opened a new window and the title matched the Bing search for Kyoto gardens.
-- Settings declined a request without launching. An approved same-mode check located the Colors control through ApplicationFrameHost and verified Dark without a change. A real mode switch and restoration remain unverified. Keep the exit item open until tested with consent.
+- Settings declined a request without launching. An approved same-mode check located the Colors control through ApplicationFrameHost and verified Dark without a change. During the M3.5 follow-up, two native approvals switched Dark → Light → Dark. Both Windows theme flags were verified 0 → 1 → 0. The first run reported an interruption after the change, the second verified restoration.
 - The exclusion list blocked Notepad. Escape during startup left no task directory. An empty native password field reported IsPassword and the focus guard blocked. The maximum cancellation-to-worker delay was 4.94 ms over 100 trials with four tile workers. This excludes input-device delivery and already submitted calls.
 - Local checks passed with 38 Rust tests, 8 Node tests, the two additional Windows probes, offline desktop and mobile Chromium, the benchmark, Windows x64 and Android ARM64 debug builds. The local MinGW linker still warns about a duplicate manifest. No physical Android test. Both [hosted jobs](https://github.com/sujan1-3/Magic-Hands/actions/runs/49968808066) passed on 10c66fc.
 
@@ -152,11 +152,25 @@ Execution order for M1
 2. Interpret one DSL step at a time. Guide only annotates. Do prefers patterns and requires native approval for consequential actions. Check cancellation, stale targets and the four original procedures.
 3. Exercise ten new real tasks, a local injection fixture, and the pending Settings switch and restoration. Record per-step latency with Ollama and a cloud provider separately.
 
+### M3.5 verification · 17 December 2026
+
+- [x] Implement one-window Do and Guide, optional scoped images, UIA-first actions, deterministic restrictions, per-effect review and physical interruption. Keep Four examples.
+- [x] Verify ten distinct real steps in Edge and Calculator including three Guide results, live injection rejection and the M3 appearance round trip. [Evidence and failures](docs/windows.md#acceptance-results) include a Calculator Do timeout. General control can reactivate the chosen running window only.
+- [x] Measure local Ollama across ten successful live steps including development retries. Nearest-rank p50 6,559 ms, p95 12,360 ms, excluding approval. The separate synthetic benchmark scored 10/10 on the final selection logic.
+- [ ] Collect a cloud comparison with authorized synthetic input. No Gemini developer key was configured. Keep this milestone open.
+
 ## M4.5 · Connect dictation to supervised control
 
 1. Review editable final transcripts before planning. Bind a real UIA target for one turn and retain voice stop without spoken approval.
 2. Keep Windows and Vosk, add hash-checked local Whisper, then opt-in OpenAI Realtime and Gemini Live with local silence detection and visible estimated spend.
 3. Exercise five free-form tasks, two pointed requests and a Guide walkthrough. Record the exact providers tested and any remaining hardware or account requirements. Update the guides and verify both builds.
+
+### M4.5 verification · 17 December 2026
+
+- [x] Route editable final captions to supervised control, add checked local Whisper and opt-in OpenAI and Gemini audio, keep voice out of approval.
+- [x] Verify [eight synthetic dictations](docs/voice.md#observed-on-windows-11) and five reviewed spoken actions, two pointed requests and a Guide arrow through the packaged UI with synthetic speech, local Whisper, Ollama and Edge.
+- [x] Local Windows x64 and Android ARM64 debug builds, 48 Rust tests, 11 Node tests and offline Chromium passed. The local GNU linker still reports a duplicate manifest warning.
+- [ ] Repeat the five tasks with one live realtime provider. Protocol fixtures do not verify account access, billing or real transcription. The microphone hardware was not used. M5 remains pending.
 
 ## M5 · Android
 
