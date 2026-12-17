@@ -7,7 +7,7 @@
       "type": "application",
       "name": "MagicHands",
       "version": "0.0.1",
-      "description": "M2 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review."
+      "description": "M3 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review."
     }
   },
   "components": [

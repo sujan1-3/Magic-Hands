@@ -1,6 +1,6 @@
 MagicHands | Third-party source inventory
 
-M2 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review.
+M3 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review.
 Upstream packages retain their own licenses. Exact source archives are linked below.
 MPL-2.0 source and changes must remain available as applicable. See https://mozilla.org/MPL/2.0/.
 

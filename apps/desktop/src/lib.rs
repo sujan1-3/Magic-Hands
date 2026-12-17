@@ -2,14 +2,48 @@
 mod providers;
 mod vault;
 
+#[cfg(windows)]
+#[tauri::command]
+async fn windows_task(
+    window: tauri::WebviewWindow,
+    proposal: String,
+    exclusions: String,
+    capture: bool,
+) -> Result<String, &'static str> {
+    use tauri::Manager;
+    providers::trusted(&window)?;
+    let owner = window.hwnd().map_err(|_| "Window unavailable.")?.0 as usize;
+    let folder = window
+        .path()
+        .app_local_data_dir()
+        .map_err(|_| "Local application data is unavailable.")?;
+    tauri::async_runtime::spawn_blocking(move || {
+        magichands_platform_win::run(owner, &folder, &proposal, &exclusions, capture)
+    })
+    .await
+    .map_err(|_| "Windows task stopped.")?
+}
+#[cfg(windows)]
+#[tauri::command]
+fn stop_windows() {
+    magichands_platform_win::stop()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let builder = tauri::Builder::default()
-        .manage(providers::Router::default())
-        .invoke_handler(tauri::generate_handler![
-            providers::provider_request,
-            providers::cancel_provider
-        ]);
+    let builder = tauri::Builder::default().manage(providers::Router::default());
+    #[cfg(windows)]
+    let builder = builder.invoke_handler(tauri::generate_handler![
+        providers::provider_request,
+        providers::cancel_provider,
+        windows_task,
+        stop_windows
+    ]);
+    #[cfg(not(windows))]
+    let builder = builder.invoke_handler(tauri::generate_handler![
+        providers::provider_request,
+        providers::cancel_provider
+    ]);
     #[cfg(target_os = "android")]
     let builder = builder.plugin(
         tauri::plugin::Builder::<tauri::Wry, serde_json::Value>::new("mh-vault")

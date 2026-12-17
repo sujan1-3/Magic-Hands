@@ -31,7 +31,7 @@ pub enum Request {
         profile: Profile,
     },
 }
-fn trusted(w: &WebviewWindow) -> Result<()> {
+pub(crate) fn trusted(w: &WebviewWindow) -> Result<()> {
     let url = w.url().map_err(|_| "Cannot determine app origin.")?;
     if w.label() == "main"
         && matches!(
