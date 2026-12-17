@@ -13,6 +13,8 @@ in the demo can miss sensitive data and can block ordinary numbers. Use fictiona
 | Screen or tool output tries to redirect the session | Treat it as data. Stop and ask the user. |
 | An outcome cannot be verified | Never blindly retry a non-idempotent operation. |
 
+[Voice](voice.md) can run a short list of fixed virtual tasks on a confident final match. Partial, ambiguous and dictated input cannot start a task on its own. Pointing applies to one turn. Device proposals always require manual review and native approval. Interruption discards pending recognition.
+
 Use deterministic rules on app identity, focus, action, field type and content.
 Aim for less than 5 ms and publish measurements. A second, optional model may
 only escalate flagged decisions. Timeout keeps the stricter decision in force.

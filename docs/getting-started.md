@@ -13,7 +13,7 @@ Run `rustup target add wasm32-unknown-unknown` first. A download of the
 2. Extract the ZIP. The Windows artifact contains `magichands.exe`. On Windows
    10/11 x64 with WebView2 installed, open it normally. On Android use the
    ARM64 debug APK on a development device as described below.
-3. Run **Save an article** and check Notes for the saved Kyoto text. Open **Models** for [a local or hosted AI walkthrough](providers.md). On Windows 11, try [a real Notepad task](windows.md) from **Windows tasks**. Forget saved keys and sign out before uninstalling.
+3. Run **Save an article** and check Notes for the saved Kyoto text. Open **Models** for [a local or hosted AI walkthrough](providers.md). On Windows 11, try [a voice command](voice.md) or [a real Notepad task](windows.md) from **Windows tasks**. Forget saved keys and sign out before uninstalling.
    Remove the extracted folder on Windows or uninstall MagicHands on Android.
 
 Artifacts expire after seven days. These are unsigned Windows developer builds
@@ -38,7 +38,7 @@ The repository toolchain file selects Rust 1.100.1 with rustfmt and Clippy.
 The dev command starts Vite itself. Stop a separately running preview on port
 1420 first. Close the window or press Ctrl+C to finish development.
 
-Provider commands require the bundled app. The Vite and Tauri dev windows use the offline model example. Close running copies before rebuilding to avoid Windows file locks.
+Provider commands and live Windows voice require the bundled app. The Vite and Tauri dev windows use the offline model example. Close running copies before rebuilding to avoid Windows file locks.
 
 To make a standalone debug build with its web assets embedded, run the following.
 

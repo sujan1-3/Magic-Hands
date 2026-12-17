@@ -6,6 +6,8 @@ The downloaded HTML, Vite and Tauri development previews offer a sample response
 
 For real Windows control, use **Windows tasks → Plan with AI**. The [Windows guide](windows.md) explains the separate approval and result checks. This sends your task and instructions for four supported actions to the selected planner. The main **Models** button generates virtual scripts.
 
+For speech, use [Voice](voice.md). Windows speech and the optional loopback Vosk server are independent of model accounts and token budgets.
+
 ## Start with Ollama on Windows
 
 1. Install [Ollama](https://ollama.com/download/windows). Start it and use `ollama list` to see installed models. If the list is empty, choose a small instruction model from the [library](https://ollama.com/library) and run `ollama pull <model-name>` with its actual name. Download size and memory requirements vary.

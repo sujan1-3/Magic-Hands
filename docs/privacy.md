@@ -11,7 +11,13 @@ Native webview storage keeps non-secret model choices, endpoint URLs, capability
 Installing dependencies and running
 a development server involve normal developer tooling and loopback networking.
 The generated Android debug manifest includes internet and local-network
-permissions for the host. The shell does not request screen or microphone access.
+permissions for the host. The Android shell does not request screen or microphone access.
+
+## Windows voice
+
+[Voice](voice.md) starts with the microphone off. Only the packaged Windows app offers capture. Windows speech processes a completed phrase locally. The optional Vosk route sends audio after speech detection, including a short lead-in, to a separate process at 127.0.0.1 on port 2700 with your consent. Use a server you trust. The app cannot verify its identity or its data handling. The supplied server keeps audio in memory. Neither route sends audio to a model account.
+
+The app uses only installed local voices for short status messages. Closing the voice panel, switching away or reaching the silence cutoff releases the microphone. MagicHands does not persist recordings or transcript logs. A confirmed value may remain in the active task or be used in an approved Windows action.
 
 ## Windows tasks
 

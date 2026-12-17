@@ -45,6 +45,7 @@ before changing SDK or framework pins. Check third-party terms and refresh notic
   captured content or personal data to logs. Keep live tests opt-in.
 - See [Windows testing](docs/windows.md) before running interactive checks.
   Close local binaries before rebuilding to avoid WebView2 file locks.
+- See [Voice tests](docs/voice.md#reproduce-the-checks). Use generated audio for automation. Keep microphone capture opt-in and check idle shutdown and stale results.
 - Preserve visible control, interruption and confirmation rules in docs/safety.md.
   Never route an action directly from the webview or a provider to OS input.
 - Use official authentication only. No copied branding, proprietary assets,

@@ -5,7 +5,7 @@
 
 **Ask AI to save a real Notepad note on Windows, or experiment in five virtual apps on Windows, Android and the web.** Review the plan first. You decide whether it runs.
 
-[**Try Windows tasks**](docs/windows.md) · [**Try a live model**](docs/providers.md) · [Windows and Android builds](docs/getting-started.md#try-a-ci-build) · [Model adapters](crates/providers/src/adapter.rs)
+[**Try voice**](docs/voice.md) · [**Try Windows tasks**](docs/windows.md) · [**Try a live model**](docs/providers.md) · [Windows and Android builds](docs/getting-started.md#try-a-ci-build) · [Model adapters](crates/providers/src/adapter.rs)
 
 [**Download the interactive sandbox**](https://github.com/sujan1-3/Magic-Hands/raw/refs/heads/main/docs/preview.html) · [Write a script](sandbox/README.md#write-a-custom-task) · [Build from source](#run-from-source) · [Contribute](CONTRIBUTING.md)
 
@@ -15,6 +15,12 @@ API key or internet connection is needed after download. If GitHub shows
 source, choose **Download raw file** on [the file page](docs/preview.html).
 
 ![MagicHands sandbox showing the task library, a Kyoto article in the virtual browser and the activity panel](docs/preview.png)
+
+## Try voice in one minute
+
+1. In the [Windows x64 build](docs/getting-started.md#try-a-ci-build), open **Voice → Hands-free**. With US English speech installed, say **“Save an article”** and pause. Watch the virtual Notes app save the Kyoto travel tips. No model key is needed.
+2. Try **Hold to talk**, or select **Kyoto article** before listening and say **“Run this”**. Say **“Stop”** while listening or press Escape. Silence turns the mic off automatically.
+3. See the [voice guide](docs/voice.md) for spoken replies, optional Vosk realtime captions, Hindi commands, Windows drafts and a reproducible test. On Android and in the HTML preview, open **Voice** to rehearse by typing.
 
 ## Try Windows control
 

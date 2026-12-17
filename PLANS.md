@@ -122,7 +122,7 @@ Execution order for M1
 - Explorer selected and renamed a fresh Draft.txt to Trip notes.txt. The Windows 11 rename field exposes UIRenameTextElement. Edge opened a new window and the title matched the Bing search for Kyoto gardens.
 - Settings declined a request without launching. An approved same-mode check located the Colors control through ApplicationFrameHost and verified Dark without a change. A real mode switch and restoration remain unverified. Keep the exit item open until tested with consent.
 - The exclusion list blocked Notepad. Escape during startup left no task directory. An empty native password field reported IsPassword and the focus guard blocked. The maximum cancellation-to-worker delay was 4.94 ms over 100 trials with four tile workers. This excludes input-device delivery and already submitted calls.
-- Local checks passed with 38 Rust tests, 8 Node tests, the two additional Windows probes, offline desktop and mobile Chromium, the benchmark, Windows x64 and Android ARM64 debug builds. The local MinGW linker still warns about a duplicate manifest. No physical Android test. Verify remote results in [Build](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml) before review.
+- Local checks passed with 38 Rust tests, 8 Node tests, the two additional Windows probes, offline desktop and mobile Chromium, the benchmark, Windows x64 and Android ARM64 debug builds. The local MinGW linker still warns about a duplicate manifest. No physical Android test. Both [hosted jobs](https://github.com/sujan1-3/Magic-Hands/actions/runs/49968808066) passed on 10c66fc.
 
 ## M4 · Voice and pointing
 
@@ -131,13 +131,20 @@ Execution order for M1
 3. Integrate the task library and Windows review flow. Exercise interruption, focus loss and idle cutoff with synthetic inputs.
 4. Run the same sandbox task from generated speech through both recognizers. Rebuild Windows, Android and the offline preview, then document remaining device tests.
 
-- [ ] Add push-to-talk, hands-free VAD, barge-in, captions, languages, configurable
+- [x] Add push-to-talk, hands-free VAD, barge-in, captions, languages, configurable
   silence cutoff and point-plus-speech. Confirm uncertain transcripts before acting.
   Only read-only preparation may start before an utterance ends.
-- [ ] Compare supported realtime transport with local STT/TTS. Verify each voice
+- [x] Compare supported realtime transport with local STT/TTS. Verify each voice
   and model license. Optional wake word stays off by default.
-- [ ] **Exit** — run the same voice-only task through both paths. Test mic denial,
+- [x] **Exit** — run the same voice-only task through both paths. Test mic denial,
   loss of focus, “stop” during playback and zero usage after idle cutoff.
+
+### M4 verification · 17 December 2026
+
+- [Voice walkthrough](docs/voice.md) and [design decision](docs/decisions/0008-voice.md). Windows uses an energy gate, installed US English speech and local synthesis. Vosk is a separate opt-in realtime provider on loopback. No credentials or paid speech paths. No wake word. Pointing uses four explicit virtual targets.
+- A synthetic microphone in the packaged Windows WebView2 app drove “Save an article” through each route. Both showed six steps, a saved note and automatic microphone shutdown. The [opt-in speech check](scripts/voice-smoke.ps1) also passed with both real recognizers. Initializing SAPI recognition before its grammar was ready could miss short samples. Keep the recognizer inactive until the stream and grammar are configured.
+- Local checks passed with 41 Rust tests, 11 Node tests, the benchmark, the standalone preview in Chromium, Windows x64 and Android ARM64 debug builds. Automated UI tests cover permission denial, hold to talk, barge-in, spoken Stop, delayed results after blur, low confidence, single-use targets, Windows draft review and zero speech requests during and after idle silence.
+- Remaining field checks include physical microphone quality, ambient noise, live Hindi speech and Android hardware. Android and web offer text rehearsal. The local GNU linker still warns about a duplicate Windows manifest. Check the [hosted jobs](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml) for the published revision.
 
 ## M5 · Android
 

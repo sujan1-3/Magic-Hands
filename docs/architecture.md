@@ -25,6 +25,8 @@ can change only the five mock apps. See [the Windows driver decision](decisions/
 
 [Windows tasks](../apps/ui/src/WindowsTasks.tsx) accepts an example, a manual edit or a validated model proposal. The packaged Windows host exposes two additional commands for execution and cancellation. The worker reparses [one intent](../crates/core/src/windows_task.rs), requests native approval and runs a [fixed procedure](../crates/platform-win/src/desktop.rs) with independent stop controls. [Try the four procedures](windows.md).
 
+[Voice](voice.md) captures mono frames with an AudioWorklet. The [listener](../apps/ui/src/speech.ts) gates audio, cancels stale turns and closes the microphone. The [native speech bridge](../apps/desktop/src/voice.rs) accepts a bounded utterance for Windows speech or streams to one loopback Vosk server. The [Rust command matcher](../crates/core/src/voice.rs) handles final transcripts and single-use targets. Only a fixed sandbox task can run hands-free. A Windows proposal goes to the same review flow as manual input.
+
 ## Future contracts for broader device control
 
 ```mermaid
