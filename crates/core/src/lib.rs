@@ -4,6 +4,7 @@ pub mod desktop;
 pub mod dsl;
 pub mod provider;
 pub mod usage;
+pub mod voice;
 pub mod windows_task;
 use desktop::{Desktop, Verdict, sensitive};
 use dsl::{Action, Decoder, Op};

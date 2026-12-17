@@ -34,6 +34,14 @@ pub extern "C" fn run(len: usize) -> usize {
             Some(v) if v["op"] == "suggest" => serde_json::to_vec(
                 &json!({"id":provider::suggest(v["text"].as_str().unwrap_or(""))}),
             ),
+            Some(v) if v["op"] == "voice" => serde_json::to_vec(&magichands_core::voice::decide(
+                v["text"].as_str().unwrap_or(""),
+                v["point"].as_str().unwrap_or(""),
+                v["confidence"]
+                    .as_u64()
+                    .and_then(|v| u8::try_from(v).ok())
+                    .unwrap_or(0),
+            )),
             Some(v) if v["op"] == "snapshot" => serde_json::to_vec(&b.engine),
             Some(v) => match serde_json::from_value::<Command>(v) {
                 Ok(command) => {

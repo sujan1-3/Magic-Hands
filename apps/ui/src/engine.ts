@@ -60,6 +60,10 @@ export type Action =
   | { op: "approve" | "deny"; ticket: number }
   | { op: "edit"; ticket: number; value: string }
   | { op: "limits"; caps: number[] };
+export type VoiceDecision =
+  | { kind: "unknown" | "blocked" | "stop" }
+  | { kind: "windows"; proposal: string }
+  | { kind: "sandbox"; id: string; value: string | null; confirm: boolean };
 export type Dispatch = (action: Action) => void;
 
 export async function connect(bytes: Uint8Array<ArrayBuffer>) {
@@ -83,6 +87,8 @@ export async function connect(bytes: Uint8Array<ArrayBuffer>) {
   }
   return {
     tasks: call<Task[]>({ op: "catalog" }),
+    voice: (text: string, point: string, confidence: number) =>
+      call<VoiceDecision>({ op: "voice", text, point, confidence }),
     suggest: (text: string) => call<{ id: string | null }>({ op: "suggest", text }).id,
     run: (action: Action) => call<Session>(action),
   };
