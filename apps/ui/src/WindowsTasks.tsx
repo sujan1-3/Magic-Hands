@@ -41,17 +41,17 @@ const examples = [
   ],
 ] as const;
 const denyKey = "mh.windows.exclusions";
-export function WindowsTasks({ close }: { close: () => void }) {
+export function WindowsTasks({ close, initial }: { close: () => void; initial: string }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [proposal, edit] = useState<string>(examples[0][3]);
-  const [prompt, ask] = useState<string>(examples[0][4]);
+  const [proposal, edit] = useState<string>(initial || examples[0][3]);
+  const [prompt, ask] = useState<string>(initial || examples[0][4]);
   const [planning, plan] = useState(false);
   const [capture, allow] = useState(false);
   const [denied, exclude] = useState(() => localStorage.getItem(denyKey) ?? "");
   const [result, report] = useState("");
   const [busy, running] = useState(false);
   const [error, fail] = useState(false);
-  const [source, origin] = useState("Example");
+  const [source, origin] = useState(initial ? "Voice draft" : "Example");
   const key = proposal.trim().split(" ")[0]?.toLowerCase();
   const selected = examples.find((t) => t[3].startsWith(key + " "));
   const files = key === "note" || key === "rename";

@@ -1,0 +1,205 @@
+.voiceToggle[aria-pressed="true"],
+.voice button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+}
+.voice {
+  margin: 20px max(3%, (100% - 1370px) / 2) 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 30%);
+  gap: 22px;
+  box-shadow: 0 6px 20px #27175b08;
+}
+.voiceMain,
+.voiceOptions {
+  min-width: 0;
+}
+.voiceRow,
+.voiceBar,
+.voiceReview {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.voiceRow {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.voiceKicker {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.085em;
+  color: var(--ink);
+}
+.voiceBar {
+  margin: 13px 0;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.voiceOrb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.voiceOrb[data-live="true"] {
+  background: radial-gradient(circle at 36% 18%, #ad9aff, #6139db 66%, #4428a3);
+  color: white;
+  box-shadow: 0 0 0 4px #8266ff22;
+}
+.voiceBar input {
+  flex: 1;
+  min-width: 140px;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  padding: 9px 3px;
+}
+.voiceBar .hold {
+  touch-action: none;
+  user-select: none;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 38px;
+  overflow: hidden;
+}
+.wave i {
+  display: block;
+  background: var(--ink);
+  border-radius: 6px;
+  width: 3px;
+  transition: height 75ms linear;
+}
+.voiceStop {
+  background: var(--red);
+  color: var(--panel);
+  font-weight: 700;
+}
+.voiceOptions {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.voiceOptions .voiceRow {
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.voiceOptions button {
+  padding: 6px 9px;
+  min-height: 30px;
+}
+.voiceOptions fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.voiceOptions label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 560;
+}
+.voiceOptions select {
+  width: 100%;
+  font-size: 0.8rem;
+  padding: 8px 4px;
+}
+.voiceOptions .allowAudio {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: start;
+  line-height: 1.45;
+}
+.voiceOptions input {
+  accent-color: var(--solid);
+}
+.voiceSamples {
+  display: grid;
+  gap: 6px;
+}
+.voiceSamples button {
+  justify-content: space-between;
+}
+.voiceReview {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--peach);
+  margin-bottom: 12px;
+}
+.voiceReview span {
+  color: var(--amber);
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.points {
+  margin-bottom: 10px;
+}
+.points button {
+  padding: 7px 10px;
+  min-height: 34px;
+  font-size: 0.81rem;
+}
+.top,
+.top .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 1020px) {
+  .voice {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .voiceOptions {
+    border: 0;
+    padding: 0;
+  }
+  .voiceSamples {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .voiceOptions fieldset {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .voice {
+    margin: 12px 4% 0;
+    padding: 13px;
+  }
+  .voiceBar input {
+    min-width: 0;
+    flex: 1 1 55%;
+  }
+  .voiceOptions fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .top .row {
+    gap: 5px;
+  }
+  .voiceBar button {
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave i {
+    transition: none;
+  }
+}

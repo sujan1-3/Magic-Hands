@@ -16,6 +16,7 @@ const shapes = {
   close: "M6 6l12 12M6 18 18 6",
   copy: "M9 9h11v12H9zM5 15H3V3h11v2",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+  mic: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8",
   activity: "M3 12h5l3-8 4 16 3-8h3",
 };
 export function Icon({ name, size = 18 }: { name: keyof typeof shapes; size?: number }) {

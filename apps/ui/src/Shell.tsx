@@ -1,3 +1,4 @@
+import { Voice } from "./Voice";
 import { WindowsTasks, hasWindows } from "./WindowsTasks";
 import { Providers } from "./Providers";
 import "./providers.css";
@@ -205,6 +206,8 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
   const [query, search] = useState("");
   const [input, change] = useState("");
   const [speed, pace] = useState(310);
+  const [voice, openVoice] = useState(false);
+  const [draft, propose] = useState("");
   const [windows, openWindows] = useState(false);
   const [models, openModels] = useState(false);
   const [monitor, show] = useState(false);
@@ -279,12 +282,22 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           MagicHands<span>Sandbox</span>
         </div>
         <div className="row">
+          <button
+            type="button"
+            className="voiceToggle"
+            aria-pressed={voice}
+            onClick={() => openVoice(!voice)}
+          >
+            <Icon name="mic" />
+            Voice
+          </button>
           {hasWindows && (
             <button
               type="button"
               className="primary"
               onClick={() => {
                 if (active) dispatch({ op: "stop" });
+                propose("");
                 openWindows(true);
               }}
             >
@@ -319,6 +332,24 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           </button>
         </div>
       </header>
+      {voice && !windows && !models && !monitor && (
+        <Voice
+          engine={engine}
+          session={s}
+          close={() => openVoice(false)}
+          stop={() => dispatch({ op: "stop" })}
+          run={(t, value) => {
+            search("");
+            change(value);
+            dispatch({ op: "start", id: t.id, input: value, ...pricingDate() });
+          }}
+          review={(value) => {
+            propose(value);
+            openVoice(false);
+            openWindows(true);
+          }}
+        />
+      )}
       <div className="layout">
         <aside>
           <h2>
@@ -481,7 +512,7 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           </p>
         </div>
       </div>
-      {windows && <WindowsTasks close={() => openWindows(false)} />}
+      {windows && <WindowsTasks initial={draft} close={() => openWindows(false)} />}
       {models && (
         <Providers
           close={() => openModels(false)}

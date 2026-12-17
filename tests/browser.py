@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 from playwright.sync_api import sync_playwright, expect
+from voice_browser import check_voice
 
 root = Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
@@ -86,7 +87,26 @@ with sync_playwright() as p:
     for width in (320,360,390,680,700,1024,1160,1440):
         page.set_viewport_size({"width":width,"height":800})
         assert page.locator("body").evaluate("(node)=>node.scrollWidth<=innerWidth"), width
+    click("Voice")
+    expect(page.get_by_role("button", name="Hold to talk")).to_have_count(0)
+    click("Kyoto article")
+    page.get_by_label("Voice transcript").fill("Run this")
+    click("Check")
+    expect(page.get_by_role("button", name="Confirm sandbox task")).to_be_visible()
+    if out:
+        page.screenshot(path=str(Path(out)/"voice.png"),full_page=True)
+    for width in (320,375,680,1024,1160,1440):
+        page.set_viewport_size({"width":width,"height":840})
+        assert page.locator("body").evaluate("(node)=>node.scrollWidth<=innerWidth"), width
+    click("Confirm sandbox task")
+    status("Complete")
+    expect(page.locator(".surface")).to_contain_text("Nishiki")
+    page.get_by_label("Voice transcript").fill("Run this")
+    click("Check")
+    expect(page.get_by_role("button", name="Confirm sandbox task")).to_have_count(0)
+    click("Close voice")
     assert not errors, errors
     assert not requests, requests
     print("Offline browser suite passed. No HTTP requests or JS exceptions.")
+    check_voice(browser, root, out)
     browser.close()
