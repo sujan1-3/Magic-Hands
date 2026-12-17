@@ -1,6 +1,6 @@
 # MagicHands execution plan
 
-**Current milestone · M2** — opt-in model providers for sandbox tasks. Each later milestone starts with a scoped
+**Current milestone · M3** — supervised Windows tasks. Each later milestone starts with a scoped
 plan and ends with tests, formatting, lint, type checks, native builds, a diff
 review and updated docs. Record failures and remaining limits alongside results.
 
@@ -99,6 +99,11 @@ Execution order for M1
 - Verify the public commit in [Build](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml). Stop for review before M3.
 
 ## M3 · Windows
+
+1. Define reviewed task intents for Notepad, Explorer, Settings and Edge. Reject unbounded keyboard, path and process requests.
+2. Add a native UI Automation worker, readiness checks, optional window capture and OCR, visible Stop and independent interrupt path.
+3. Wire the Windows-only planner and consent flow into the packaged host. Preserve the offline sandbox and Android.
+4. Exercise real apps with disposable data, measure interruption, review limitations and verify both hosted jobs before M4.
 
 - [ ] Implement UIA-first observations, password and app exclusion, consented
   capture, tile diffs, bounded keyframes, readiness and a reviewed OCR fallback.
