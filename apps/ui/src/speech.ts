@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 
-export type Route = "local" | "stream";
+export type Route = "local" | "stream" | "whisper" | "openai" | "gemini";
 export type Caption = { text: string; confidence: number };
 type Feedback = {
   status: (value: string) => void;
@@ -9,6 +9,7 @@ type Feedback = {
   partial: (value: string) => void;
   final: (value: Caption) => void;
   closed: (reason: string) => void;
+  billed: (samples: number) => void;
 };
 const rate = 16000;
 const maxSamples = rate * 14;
@@ -69,8 +70,17 @@ export class Listener {
   private first = true;
   private turn = "";
   private samples: number[] = [];
-  constructor(route: Route, handsFree: boolean, seconds: number, ui: Feedback) {
+  private config: { engine: Route; model: string; consent: boolean };
+  constructor(
+    route: Route,
+    handsFree: boolean,
+    seconds: number,
+    ui: Feedback,
+    model: string,
+    consent: boolean,
+  ) {
     this.route = route;
+    this.config = { engine: route, model, consent };
     this.handsFree = handsFree;
     this.seconds = seconds;
     this.ui = ui;
@@ -144,7 +154,7 @@ export class Listener {
     for (const frame of part.frames) {
       for (const n of frame) this.samples.push(n);
     }
-    if (this.route === "stream" && this.samples.length >= 3072) this.enqueue();
+    if (this.route !== "local" && this.samples.length >= 3072) this.enqueue();
     if (this.handsFree && part.done) this.finish();
   }
   private enqueue() {
@@ -156,7 +166,13 @@ export class Listener {
     this.sequence = this.sequence
       .then(async () => {
         if (!this.running) return;
-        const result = await invoke<Caption>("speech_stream", { id: this.turn, first, pcm });
+        if (this.route === "gemini" || this.route === "openai") this.ui.billed(pcm.length);
+        const result = await invoke<Caption>("speech_stream", {
+          id: this.turn,
+          first,
+          pcm,
+          config: this.config,
+        });
         if (this.running && result.text) this.ui.partial(result.text);
       })
       .catch((err: unknown) => this.problem(err));
@@ -178,12 +194,13 @@ export class Listener {
     if (!this.handsFree) this.releaseMic();
     try {
       let result: Caption;
-      if (this.route === "stream") {
+      if (this.route !== "local") {
         this.enqueue();
         await this.sequence;
         if (!this.running) return;
         result = await invoke<Caption>("speech_stream", {
           id: this.turn,
+          config: this.config,
           first: false,
           pcm: [],
         });
@@ -224,7 +241,7 @@ export class Listener {
     this.releaseMic();
     this.samples = [];
     this.gate = new Gate();
-    if (this.route === "stream" && this.turn)
+    if (this.route !== "local" && this.turn)
       void invoke("speech_cancel", { id: this.turn }).catch(() => {});
     this.ui.meter(0);
     this.ui.closed(reason);

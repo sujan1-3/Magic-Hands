@@ -1,5 +1,6 @@
 import { Voice } from "./Voice";
 import { WindowsTasks, hasWindows } from "./WindowsTasks";
+import type { Draft } from "./Control";
 import { Providers } from "./Providers";
 import "./providers.css";
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -207,7 +208,7 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
   const [input, change] = useState("");
   const [speed, pace] = useState(310);
   const [voice, openVoice] = useState(false);
-  const [draft, propose] = useState("");
+  const [draft, propose] = useState<Draft>();
   const [windows, openWindows] = useState(false);
   const [models, openModels] = useState(false);
   const [monitor, show] = useState(false);
@@ -297,7 +298,7 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
               className="primary"
               onClick={() => {
                 if (active) dispatch({ op: "stop" });
-                propose("");
+                propose(undefined);
                 openWindows(true);
               }}
             >

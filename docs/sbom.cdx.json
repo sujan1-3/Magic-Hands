@@ -4604,6 +4604,23 @@
     {
       "type": "library",
       "name": "webpki-roots",
+      "version": "0.26.11",
+      "purl": "pkg:cargo/webpki-roots@0.26.11",
+      "licenses": [
+        {
+          "expression": "CDLA-Permissive-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/webpki-roots/0.26.11/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "webpki-roots",
       "version": "1.0.12",
       "purl": "pkg:cargo/webpki-roots@1.0.12",
       "licenses": [

@@ -1,4 +1,6 @@
 //! Native credentials and network access are available only to the bundled UI.
+#[cfg(windows)]
+mod control;
 mod providers;
 mod vault;
 #[cfg(windows)]
@@ -37,7 +39,11 @@ pub fn run() {
     #[cfg(windows)]
     let builder = builder
         .manage(voice::Voice::default())
+        .manage(control::Selection::default())
         .invoke_handler(tauri::generate_handler![
+            control::pick_window,
+            control::discard_pick,
+            control::control_window,
             voice::speech_local,
             voice::speech_stream,
             voice::speech_cancel,

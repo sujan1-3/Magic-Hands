@@ -39,7 +39,7 @@ function read<T>(key: string): T | undefined {
     return undefined;
   }
 }
-function loadPrefs(): Preferences {
+export function loadPrefs(): Preferences {
   return (
     read<Preferences>(prefKey) ?? {
       bindings: {},
@@ -49,12 +49,12 @@ function loadPrefs(): Preferences {
     }
   );
 }
-function getSpend(): Spend {
+export function getSpend(): Spend {
   const spent = ledger(read<Spend>(spendKey));
   spent.totals[0] = Number(sessionStorage.getItem(spendKey) ?? 0);
   return spent;
 }
-function changeSpend(delta: number) {
+export function changeSpend(delta: number) {
   const spent = getSpend();
   spent.totals = spent.totals.map((x) => Math.max(0, x + delta));
   localStorage.setItem(spendKey, JSON.stringify(spent));

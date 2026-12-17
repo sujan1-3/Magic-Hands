@@ -1,3 +1,61 @@
+.control fieldset,
+.control {
+  display: grid;
+  gap: 15px;
+}
+.nativeTasks .deviceNotice button[aria-pressed="true"],
+.control .modeChoice button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--soft);
+  border-color: var(--ink);
+}
+.controlRow,
+.modeChoice,
+.picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.controlRow {
+  justify-content: space-between;
+}
+.controlRow .tick {
+  flex: 1 1 230px;
+}
+.control textarea {
+  width: 100%;
+  margin: 6px 0 0;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.45;
+}
+.picker {
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.picker span {
+  flex: 1 1 190px;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.modeChoice small,
+.control p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.excludeList {
+  padding: 12px 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.excludeList summary {
+  cursor: pointer;
+}
+.excludeList label {
+  margin-top: 12px;
+}
 .nativeTasks .deviceNotice,
 .nativeTasks .winActions,
 .nativeTasks .winRequest {

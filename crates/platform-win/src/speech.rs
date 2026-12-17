@@ -19,6 +19,12 @@ const UNAVAILABLE: &str =
 const WAVE: GUID = GUID::from_u128(0xc31adbae_527f_4ff5_a230_f62bb61ff70c);
 
 pub fn recognize(audio: &[i16]) -> crate::Result<(String, u8)> {
+    recognize_mode(audio, false)
+}
+pub fn dictate(audio: &[i16]) -> crate::Result<(String, u8)> {
+    recognize_mode(audio, true)
+}
+fn recognize_mode(audio: &[i16], dictation: bool) -> crate::Result<(String, u8)> {
     if !(800..=16_000 * 15).contains(&audio.len()) {
         return Err("No usable speech or the command was too long.");
     }
@@ -28,12 +34,12 @@ pub fn recognize(audio: &[i16]) -> crate::Result<(String, u8)> {
         CoInitializeEx(None, COINIT_MULTITHREADED)
             .ok()
             .map_err(|_| UNAVAILABLE)?;
-        let result = decode(audio);
+        let result = decode(audio, dictation);
         CoUninitialize();
         result.map_err(|_| UNAVAILABLE)
     }
 }
-fn decode(audio: &[i16]) -> windows::core::Result<(String, u8)> {
+fn decode(audio: &[i16], dictation: bool) -> windows::core::Result<(String, u8)> {
     // SAFETY: the stream owns its copied PCM buffer. SAPI input and grammar
     // are fully configured before enabling recognition. All pointers used
     // below are valid for the synchronous calls that consume them.
@@ -71,29 +77,37 @@ fn decode(audio: &[i16]) -> windows::core::Result<(String, u8)> {
         ctx.SetInterest(mask, mask)?;
         let grammar = ctx.CreateGrammar(1)?;
         grammar.ResetGrammar(0x0409)?;
-        let mut start = SPSTATEHANDLE::default();
-        grammar.GetRule(
-            w!("commands"),
-            1,
-            (SPRAF_TopLevel.0 | SPRAF_Dynamic.0) as u32,
-            true,
-            &mut start,
-        )?;
-        for command in COMMANDS {
-            let phrase: Vec<u16> = command.encode_utf16().chain([0]).collect();
-            grammar.AddWordTransition(
-                start,
-                SPSTATEHANDLE::default(),
-                PCWSTR(phrase.as_ptr()),
-                w!(" "),
-                SPWT_LEXICAL,
-                1.0,
-                null(),
+        if dictation {
+            grammar.LoadDictation(PCWSTR::null(), SPLO_STATIC)?;
+        } else {
+            let mut start = SPSTATEHANDLE::default();
+            grammar.GetRule(
+                w!("commands"),
+                1,
+                (SPRAF_TopLevel.0 | SPRAF_Dynamic.0) as u32,
+                true,
+                &mut start,
             )?;
+            for command in COMMANDS {
+                let phrase: Vec<u16> = command.encode_utf16().chain([0]).collect();
+                grammar.AddWordTransition(
+                    start,
+                    SPSTATEHANDLE::default(),
+                    PCWSTR(phrase.as_ptr()),
+                    w!(" "),
+                    SPWT_LEXICAL,
+                    1.0,
+                    null(),
+                )?;
+            }
+            grammar.Commit(0)?;
         }
-        grammar.Commit(0)?;
         recognizer.SetInput(&stream, false)?;
-        grammar.SetRuleState(w!("commands"), null_mut(), SPRS_ACTIVE)?;
+        if dictation {
+            grammar.SetDictationState(SPRS_ACTIVE)?;
+        } else {
+            grammar.SetRuleState(w!("commands"), null_mut(), SPRS_ACTIVE)?;
+        }
         recognizer.SetRecoState(SPRST_ACTIVE)?;
         let deadline = Instant::now() + Duration::from_secs(8);
         let mut answer = None;
@@ -129,8 +143,12 @@ fn decode(audio: &[i16]) -> windows::core::Result<(String, u8)> {
                 }
                 let value = text.to_string().unwrap_or_default();
                 CoTaskMemFree(Some(text.0.cast()));
-                if answer.is_some() {
-                    return Ok(Default::default());
+                if let Some((previous, _)) = &mut answer {
+                    if !dictation {
+                        return Ok(Default::default());
+                    }
+                    *previous = format!("{previous} {value}");
+                    continue;
                 }
                 // Coarse SAPI confidence is categorical, not a calibrated probability.
                 answer = Some((value, if confidence > 0 { 100 } else { 50 }));
