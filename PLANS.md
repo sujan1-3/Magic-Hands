@@ -1,6 +1,6 @@
 # MagicHands execution plan
 
-**Current milestone · M4** — voice and pointing. Each later milestone starts with a scoped
+**Current work · M3.5 followed by M4.5** — supervised general Windows control and voice. Each milestone starts with a scoped
 plan and ends with tests, formatting, lint, type checks, native builds, a diff
 review and updated docs. Record failures and remaining limits alongside results.
 
@@ -145,6 +145,18 @@ Execution order for M1
 - A synthetic microphone in the packaged Windows WebView2 app drove “Save an article” through each route. Both showed six steps, a saved note and automatic microphone shutdown. The [opt-in speech check](scripts/voice-smoke.ps1) also passed with both real recognizers. Initializing SAPI recognition before its grammar was ready could miss short samples. Keep the recognizer inactive until the stream and grammar are configured.
 - Local checks passed with 41 Rust tests, 11 Node tests, the benchmark, the standalone preview in Chromium, Windows x64 and Android ARM64 debug builds. Automated UI tests cover permission denial, hold to talk, barge-in, spoken Stop, delayed results after blur, low confidence, single-use targets, Windows draft review and zero speech requests during and after idle silence.
 - Remaining field checks include physical microphone quality, ambient noise, live Hindi speech and Android hardware. Android and web offer text rehearsal. The local GNU linker still warns about a duplicate Windows manifest. Check the [hosted jobs](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml) for the published revision.
+
+## M3.5 · Supervised Windows control before Android
+
+1. Bind a chosen window and approved provider, prune UIA data, isolate untrusted text and re-check identity and protection before each exchange and action.
+2. Interpret one DSL step at a time. Guide only annotates. Do prefers patterns and requires native approval for consequential actions. Check cancellation, stale targets and the four original procedures.
+3. Exercise ten new real tasks, a local injection fixture, and the pending Settings switch and restoration. Record per-step latency with Ollama and a cloud provider separately.
+
+## M4.5 · Connect dictation to supervised control
+
+1. Review editable final transcripts before planning. Bind a real UIA target for one turn and retain voice stop without spoken approval.
+2. Keep Windows and Vosk, add hash-checked local Whisper, then opt-in OpenAI Realtime and Gemini Live with local silence detection and visible estimated spend.
+3. Exercise five free-form tasks, two pointed requests and a Guide walkthrough. Record the exact providers tested and any remaining hardware or account requirements. Update the guides and verify both builds.
 
 ## M5 · Android
 
