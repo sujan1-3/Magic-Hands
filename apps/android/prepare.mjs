@@ -22,3 +22,14 @@ writeFileSync(wrapper, settings.join("\n"));
 cpSync("apps/desktop/gen/preview-icons/android", join(android, "app/src/main/res"), {
   recursive: true,
 });
+
+const kotlin = join(android, "app/src/main/java/dev/magichands/preview/VaultPlugin.kt");
+cpSync("apps/android/VaultPlugin.kt", kotlin);
+const manifest = join(android, "app/src/main/AndroidManifest.xml");
+const xml = readFileSync(manifest, "utf8");
+if (!xml.includes("android:allowBackup=")) {
+  writeFileSync(
+    manifest,
+    xml.replace("<application", '<application android:allowBackup="false"'),
+  );
+}

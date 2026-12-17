@@ -1,0 +1,21 @@
+{
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "open app \"Notes\"\nwait ready 500\ntype @note \"Bring tea\"\nclick @save \"Save note\"\ndone"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 262,
+    "prompt_tokens_details": {
+      "cached_tokens": 261
+    },
+    "completion_tokens": 28,
+    "total_tokens": 290
+  }
+}

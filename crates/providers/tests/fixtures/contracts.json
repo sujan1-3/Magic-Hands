@@ -1,0 +1,164 @@
+[
+  {
+    "provider": "openai",
+    "path": "/v1/responses",
+    "catalog": {
+      "data": [
+        {
+          "id": "model-a"
+        }
+      ]
+    },
+    "reply": "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"done\"}\n\nevent: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"usage\":{\"input_tokens\":21,\"output_tokens\":1}}}\n\n"
+  },
+  {
+    "provider": "plan",
+    "path": "/v1/responses",
+    "catalog": {
+      "models": [
+        {
+          "slug": "internal",
+          "visibility": "hide"
+        },
+        {
+          "slug": "model-a",
+          "visibility": "list",
+          "display_name": "Example"
+        }
+      ]
+    },
+    "reply": "data: {\"type\":\"response.created\"}\r\n\r\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"do\"}\r\n\r\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"ne\"}\r\n\r\ndata: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"usage\":{\"input_tokens\":21,\"output_tokens\":1}}}\r\n\r\n"
+  },
+  {
+    "provider": "anthropic",
+    "path": "/v1/messages",
+    "catalog": {
+      "data": [
+        {
+          "id": "model-a",
+          "display_name": "Example"
+        }
+      ]
+    },
+    "reply": {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "done"
+        }
+      ],
+      "usage": {
+        "input_tokens": 21,
+        "output_tokens": 1
+      }
+    }
+  },
+  {
+    "provider": "gemini",
+    "path": "/v1beta/models/model-a:generateContent",
+    "catalog": {
+      "models": [
+        {
+          "name": "models/model-a",
+          "supportedGenerationMethods": [
+            "generateContent"
+          ]
+        },
+        {
+          "name": "models/other",
+          "supportedGenerationMethods": [
+            "embedContent"
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "candidates": [
+        {
+          "finishReason": "STOP",
+          "content": {
+            "parts": [
+              {
+                "text": "hidden",
+                "thought": true
+              },
+              {
+                "text": "done"
+              }
+            ]
+          }
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 21,
+        "candidatesTokenCount": 1
+      }
+    }
+  },
+  {
+    "provider": "openrouter",
+    "path": "/api/v1/chat/completions",
+    "catalog": {
+      "data": [
+        {
+          "id": "model-a",
+          "context_length": 12345,
+          "architecture": {
+            "input_modalities": [
+              "image",
+              "text"
+            ]
+          },
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.000005"
+          },
+          "supported_parameters": [
+            "tools",
+            "temperature"
+          ]
+        }
+      ]
+    },
+    "reply": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "content": "done"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 21,
+        "completion_tokens": 1
+      }
+    }
+  },
+  {
+    "provider": "compatible",
+    "path": "/v1/chat/completions",
+    "catalog": {
+      "data": [
+        {
+          "id": "model-a"
+        }
+      ]
+    },
+    "reply": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "message": {
+            "content": "done"
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 21,
+        "completion_tokens": 1
+      }
+    }
+  }
+]
