@@ -103,7 +103,13 @@ function Offline({ load }: { load: (s: string) => void }) {
   );
 }
 const emptyConnection: Connection = { saved: false };
-function Live({ load }: { load: (script: string) => void }) {
+function Live({
+  load,
+  windowsPrompt,
+}: {
+  load: (script: string) => void;
+  windowsPrompt?: string | undefined;
+}) {
   const [prefs, setPrefs] = useState(loadPrefs);
   const [role, assign] = useState<Role>("planner");
   const [c, set] = useState<Choice>(() => prefs.bindings.planner ?? initial());
@@ -111,7 +117,8 @@ function Live({ load }: { load: (script: string) => void }) {
   const [secret, enter] = useState("");
   const [connection, auth] = useState<Connection>(emptyConnection);
   const [prompt, ask] = useState(
-    "Write a note saying Bring tea and save it. Use exactly the example action lines, including done.",
+    windowsPrompt ??
+      "Write a note saying Bring tea and save it. Use exactly the example action lines, including done.",
   );
   const [busy, wait] = useState("");
   const [error, fail] = useState("");
@@ -241,7 +248,13 @@ function Live({ load }: { load: (script: string) => void }) {
         remember();
         const amount = reservation(c, prefs.caps, getSpend());
         meter(changeSpend(amount));
-        const result = await call<Reply>({ op, role, model: c.model, prompt, profile });
+        const result = await call<Reply>({
+          op,
+          role: windowsPrompt ? "windows" : role,
+          model: c.model,
+          prompt,
+          profile,
+        });
         if (!requests.accepts(seq)) return;
         const actual = plan ? null : estimate(profile, result.input, result.output);
         if (actual !== null) meter(changeSpend(actual - amount));
@@ -297,13 +310,15 @@ function Live({ load }: { load: (script: string) => void }) {
   return (
     <section className="live">
       <p className="modelHint">
-        The provider receives your task and sandbox instructions. Actions stay on the virtual
-        desktop.
+        {windowsPrompt
+          ? "Only your task and the supported Windows actions go to the planner. You will review the proposed action next."
+          : "The provider receives your task and sandbox instructions. Actions stay on the virtual desktop."}
       </p>
       <div className="routeGrid">
         <label>
           Role
           <select
+            disabled={!!windowsPrompt}
             value={role}
             onChange={(e) => {
               const r = e.target.value as Role;
@@ -467,8 +482,8 @@ function Live({ load }: { load: (script: string) => void }) {
       <details>
         <summary>Capabilities & estimated costs</summary>
         <p>
-          Text-only sandbox planning. Media and tools describe model support for future modes.
-          Prices are user estimates. Last saved{" "}
+          Text-only planning. Media and tools describe model support for future modes. Prices
+          are user estimates. Last saved{" "}
           {c.updated ? new Date(c.updated).toLocaleString() : "never"}.
         </p>
         <fieldset disabled={!!busy}>
@@ -621,7 +636,7 @@ function Live({ load }: { load: (script: string) => void }) {
           <Receipt answer={reply} price={cost} />
           {role !== "monitor" && (
             <button type="button" className="primary" onClick={() => load(reply.script)}>
-              Load into sandbox
+              {windowsPrompt ? "Review Windows action" : "Load into sandbox"}
             </button>
           )}
         </div>
@@ -629,7 +644,15 @@ function Live({ load }: { load: (script: string) => void }) {
     </section>
   );
 }
-export function Providers({ close, load }: { close: () => void; load: (s: string) => void }) {
+export function Providers({
+  close,
+  load,
+  windowsPrompt,
+}: {
+  close: () => void;
+  load: (s: string) => void;
+  windowsPrompt?: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const native =
     isTauri() &&
@@ -643,12 +666,12 @@ export function Providers({ close, load }: { close: () => void; load: (s: string
   return (
     <dialog className="models" ref={ref} onCancel={close} aria-label="Model providers">
       <div className="subhead">
-        <h2>Model providers</h2>
+        <h2>{windowsPrompt ? "Plan a Windows task" : "Model providers"}</h2>
         <button aria-label="Close models" type="button" onClick={close}>
           <Icon name="close" />
         </button>
       </div>
-      {native ? <Live load={load} /> : <Offline load={load} />}
+      {native ? <Live load={load} windowsPrompt={windowsPrompt} /> : <Offline load={load} />}
     </dialog>
   );
 }

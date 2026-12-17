@@ -1,3 +1,4 @@
+import { WindowsTasks, hasWindows } from "./WindowsTasks";
 import { Providers } from "./Providers";
 import "./providers.css";
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -204,6 +205,7 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
   const [query, search] = useState("");
   const [input, change] = useState("");
   const [speed, pace] = useState(310);
+  const [windows, openWindows] = useState(false);
   const [models, openModels] = useState(false);
   const [monitor, show] = useState(false);
   const [error, fail] = useState(false);
@@ -277,6 +279,19 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           MagicHands<span>Sandbox</span>
         </div>
         <div className="row">
+          {hasWindows && (
+            <button
+              type="button"
+              className="primary"
+              onClick={() => {
+                if (active) dispatch({ op: "stop" });
+                openWindows(true);
+              }}
+            >
+              <Icon name="play" />
+              Windows tasks
+            </button>
+          )}
           <button
             className="modelToggle"
             type="button"
@@ -462,10 +477,11 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           </div>
           <p className="footnote">
             <Icon name="lock" size={14} />
-            Actions stay in the sandbox. Only explicit model requests can send task text.
+            Sandbox tasks stay virtual. Only explicit model requests can send task text.
           </p>
         </div>
       </div>
+      {windows && <WindowsTasks close={() => openWindows(false)} />}
       {models && (
         <Providers
           close={() => openModels(false)}

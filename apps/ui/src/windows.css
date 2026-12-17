@@ -1,0 +1,81 @@
+.nativeTasks .deviceNotice,
+.nativeTasks .winActions,
+.nativeTasks .winRequest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.nativeTasks .deviceNotice p,
+.nativeTasks .winActions p,
+.nativeTasks .winRequest label {
+  flex: 1 1 210px;
+}
+.nativeTasks .winRequest {
+  align-items: end;
+}
+.nativeTasks .deviceNotice .kicker {
+  color: var(--amber);
+  background: var(--peach);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.nativeTasks .winGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.nativeTasks .winGrid button {
+  height: auto;
+  padding: 14px;
+  justify-content: flex-start;
+  align-items: start;
+  text-align: left;
+  white-space: normal;
+}
+.nativeTasks .winGrid button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.nativeTasks .winGrid small {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.nativeTasks fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.nativeTasks .reviewWin {
+  display: grid;
+  gap: 11px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.nativeTasks .reviewWin details {
+  padding: 9px 12px;
+}
+.nativeTasks .reviewWin details label {
+  margin-top: 10px;
+}
+.nativeTasks .winActions {
+  margin-bottom: 0;
+}
+.nativeTasks .nativeStop {
+  background: var(--red);
+  color: var(--panel);
+}
+.nativeTasks .reviewWin input:not([type="checkbox"]) {
+  font-family: Consolas, monospace;
+}
+@media (max-width: 530px) {
+  .nativeTasks .winGrid {
+    grid-template-columns: 1fr;
+  }
+}

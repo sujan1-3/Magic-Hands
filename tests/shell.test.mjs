@@ -33,7 +33,7 @@ for (const [name, bytes] of modules) {
     }
   });
 }
-test("Tauri shares assets and never receives device permissions", () => {
+test("Tauri shares assets and grants no generic webview permissions", () => {
   assert.equal(resolve("apps/desktop", config.build.frontendDist), resolve("apps/ui/dist"));
   assert.equal(config.version, JSON.parse(readFileSync("package.json", "utf8")).version);
   for (const icon of config.bundle.icon) assert.ok(existsSync(resolve("apps/desktop", icon)));

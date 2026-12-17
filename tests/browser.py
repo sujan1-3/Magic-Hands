@@ -14,6 +14,7 @@ with sync_playwright() as p:
     page.on("request", lambda req: requests.append(req.url[:100]) if req.url.startswith(("http:", "https:")) else None)
     page.goto((root / "docs/preview.html").as_uri())
     expect(page.get_by_role("heading",name="Save an article")).to_be_visible()
+    expect(page.get_by_role("button",name="Windows tasks")).to_have_count(0)
     out = os.environ.get("SANDBOX_SCREENSHOTS")
     if out:
         page.screenshot(path=str(Path(out)/"desktop.png"),full_page=True)
