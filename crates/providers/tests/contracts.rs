@@ -205,3 +205,17 @@ fn recorded_ollama_reply_and_missing_wait() {
     assert!(validate_script(&overflow).is_err());
     assert!(problem(400, &json!({"error":"invalid_grant"}), true).contains("Sign in again"));
 }
+
+#[test]
+fn windows_model_has_no_raw_input_or_process_authority() {
+    let ok = r#"{"action":"note","value":"Pack a raincoat"}"#;
+    assert_eq!(windows_proposal(ok), Ok("note Pack a raincoat".into()));
+    for raw in [
+        r#"{"action":"type","value":"anything"}"#,
+        r#"{"action":"note","value":"private","file":"somewhere"}"#,
+        r#"{"action":"rename","value":"../report"}"#,
+        r#"{"action":"appearance","value":"dark\nsearch test"}"#,
+    ] {
+        assert!(windows_proposal(raw).is_err());
+    }
+}

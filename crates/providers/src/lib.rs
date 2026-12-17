@@ -111,12 +111,37 @@ pub async fn generate(
     let plan = route.provider == Provider::Plan;
     let raw = read(req, plan).await?;
     let mut output = decode(route.provider, &raw)?;
-    if role != Role::Monitor {
+    if role == Role::Windows {
+        output.script = windows_proposal(&output.script)?;
+    } else if role != Role::Monitor {
         output.script = validate_script(&output.script)?;
     } else if !matches!(output.script.trim(), "allow" | "block") {
         return Err("Monitor did not return an allow or block decision.");
     }
     Ok(output)
+}
+
+/// Convert model output into a single, printable proposal. The native host
+/// validates it again after the user has reviewed and optionally edited it.
+pub fn windows_proposal(raw: &str) -> Result<String> {
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Proposal {
+        action: String,
+        value: String,
+    }
+    let p: Proposal = serde_json::from_str(raw).map_err(
+        |_| "Expected a Windows action and value as JSON. Try a shorter task or another model.",
+    )?;
+    if !matches!(
+        p.action.as_str(),
+        "note" | "rename" | "appearance" | "search"
+    ) {
+        return Err("Unsupported Windows action. Choose a task from the list.");
+    }
+    let line = format!("{} {}", p.action, p.value);
+    magichands_core::windows_task::Task::parse(&line)?;
+    Ok(line)
 }
 
 // One cancellable operation per native window. Invalidation always precedes replacement.

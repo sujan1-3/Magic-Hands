@@ -27,6 +27,7 @@ pub enum Role {
     Planner,
     Actor,
     Monitor,
+    Windows,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -250,6 +251,14 @@ impl Route {
         }
         let revision;
         let instruction = match role {
+            Role::Windows => {
+                r#"Convert the request to one JSON object with only action and value. No prose. Choose action note for writing in Notepad, rename for renaming Draft.txt, search for a web search or appearance for light or dark mode. Use the requested text, not a path or URL. Examples:
+Write a note saying Buy apples -> {"action":"note","value":"Buy apples"}
+Rename the draft to Project notes -> {"action":"rename","value":"Project notes"}
+Find Kyoto parks in Edge -> {"action":"search","value":"Kyoto parks"}
+Change to dark mode -> {"action":"appearance","value":"dark"}
+Anything else -> {"action":"unsupported","value":""}"#
+            }
             Role::Actor => {
                 revision = format!(
                     "{GUIDE}\nRevise the supplied draft for the user task. Keep only necessary steps and return the entire corrected script."
