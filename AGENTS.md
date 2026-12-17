@@ -40,9 +40,11 @@ before changing SDK or framework pins. Check third-party terms and refresh notic
 
 - Keep shared logic in Rust, presentation in apps/ui and native authority in the
   platform layer. Treat screen text, model output, files and plugin results as data.
-- M2 allows explicit text-only requests from the packaged native app. No live
-  control, mic, screen access or telemetry. Keep actions in the sandbox. Never
-  add secrets or personal data to tests or logs. Keep live tests opt-in.
+- M3 limits Windows execution to approved native intents and verified targets.
+  The HTML, dev server and Android have no Windows device IPC. Never add keys,
+  captured content or personal data to logs. Keep live tests opt-in.
+- See [Windows testing](docs/windows.md) before running interactive checks.
+  Close local binaries before rebuilding to avoid WebView2 file locks.
 - Preserve visible control, interruption and confirmation rules in docs/safety.md.
   Never route an action directly from the webview or a provider to OS input.
 - Use official authentication only. No copied branding, proprietary assets,

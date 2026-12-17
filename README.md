@@ -3,9 +3,9 @@
 [![Windows and Android builds](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-7758df)](LICENSE)
 
-**Give a local or hosted AI a task. Review its plan, then watch it work across five virtual apps.** You can edit a draft, deny an action or stop a run without changing your real desktop.
+**Ask AI to save a real Notepad note on Windows, or experiment in five virtual apps on Windows, Android and the web.** Review the plan first. You decide whether it runs.
 
-[**Try a live model**](docs/providers.md) · [Windows and Android builds](docs/getting-started.md#try-a-ci-build) · [Model adapters](crates/providers/src/adapter.rs)
+[**Try Windows tasks**](docs/windows.md) · [**Try a live model**](docs/providers.md) · [Windows and Android builds](docs/getting-started.md#try-a-ci-build) · [Model adapters](crates/providers/src/adapter.rs)
 
 [**Download the interactive sandbox**](https://github.com/sujan1-3/Magic-Hands/raw/refs/heads/main/docs/preview.html) · [Write a script](sandbox/README.md#write-a-custom-task) · [Build from source](#run-from-source) · [Contribute](CONTRIBUTING.md)
 
@@ -16,7 +16,15 @@ source, choose **Download raw file** on [the file page](docs/preview.html).
 
 ![MagicHands sandbox showing the task library, a Kyoto article in the virtual browser and the activity panel](docs/preview.png)
 
-## Your first minute
+## Try Windows control
+
+1. Get the [Windows x64 build](docs/getting-started.md#try-a-ci-build) and open **Windows tasks** on Windows 11. Use **Notepad → Review & run** for a quick test with no provider.
+2. For a real AI task, enter “Write a new note in Windows Notepad saying Pack a raincoat.” Choose **Plan with AI**, select a [model](docs/providers.md), consent to sending the text and click **Generate plan**.
+3. Choose **Review Windows action**. Check the text, click **Review & run** and approve the native dialog once. Leave the keyboard and mouse idle. Watch Notepad type and save, then check the verified path in MagicHands.
+
+Moving the mouse or pressing a key stops the run. The [Windows guide](docs/windows.md) covers File Explorer, Edge, Settings, local capture and limitations. The HTML download is for the virtual sandbox only.
+
+## Your first minute in the sandbox
 
 1. Choose **Save an article** and click **Run task**. Watch the agent copy travel tips, switch to Notes and save them. Check both tabs after the run.
 2. Type **email Dana** into **Describe a task** and press Enter. Run the suggestion. Select **Edit**, change the draft, then **Check edit**. Try **Approve once** or **Deny**. Nothing leaves the virtual mailbox.
@@ -29,9 +37,9 @@ source, choose **Download raw file** on [the file page](docs/preview.html).
 2. Select a model and try the prefilled **Bring tea** task. Review the destination, check **Send this text**, then choose **Generate plan**.
 3. Read the proposal and usage. Choose **Load into sandbox → Run task**. Verify the saved note in Notes. Try another request or change the provider without restarting.
 
-M2 also supports OpenAI API, Anthropic, Gemini, OpenRouter, compatible servers and an optional ChatGPT plan preview for eligible accounts. Hosted services may charge you. Read the [provider guide](docs/providers.md) for setup, credential removal, estimated budgets, role profiles and test coverage.
+The native app also supports OpenAI API, Anthropic, Gemini, OpenRouter, compatible servers and an optional ChatGPT plan preview for eligible accounts. Hosted services may charge you. Read the [provider guide](docs/providers.md) for setup, credential removal, estimated budgets, role profiles and test coverage.
 
-The HTML preview and dev server run offline scripts. Choose **Models → Load sample into editor** to try a model-shaped response without a connection. The library search matches eleven templates locally on all platforms. All actions remain in memory. Voice, screen capture and real device control are future work.
+The HTML preview and dev server run offline scripts. Choose **Models → Load sample into editor** to try a model-shaped response without a connection. The library search matches eleven templates locally on all platforms. Sandbox actions remain in memory. Device actions are available only under **Windows tasks** in packaged Windows builds.
 
 ## Run from source
 

@@ -2,7 +2,7 @@
 
 The standalone sandbox embeds its assets and a Rust WebAssembly module with no host imports. It keeps drafts, scripts and simulated usage in memory. Only an explicit audit export saves a redacted log. Reloading clears this session. There is no MagicHands server, telemetry, microphone or screen capture.
 
-In a packaged build, [Models](providers.md) lets you connect to a provider. Discovery sends the selected service a request with that route’s credentials, if any. Sign-in uses the system browser. Generation sends the text you submit and the sandbox instructions to the selected endpoint. It does not send your audit, files, real screen or clipboard. Providers and upstream routers may log or retain requests and may charge for cancelled work. Check their terms and use fictional data.
+In a packaged build, [Models](providers.md) lets you connect to a provider. Discovery sends the selected service a request with that route’s credentials, if any. Sign-in uses the system browser. Generation sends the text you submit and the relevant task instructions to the selected endpoint. It does not send your audit, files, real screen or clipboard. Providers and upstream routers may log or retain requests and may charge for cancelled work. Check their terms and use fictional data.
 
 Keys pass from the password field to the native host when saved. Windows uses user-bound DPAPI ciphertext in the app data folder. Android uses Keystore-backed encryption in private app storage. Stored secrets are never returned to the UI. Use **Forget** for each API route or **Sign out** for plan tokens before removing the app. The plan registration and identity binding remain after sign-out. Deleting the Windows executable alone leaves app data in place.
 
@@ -12,6 +12,10 @@ Installing dependencies and running
 a development server involve normal developer tooling and loopback networking.
 The generated Android debug manifest includes internet and local-network
 permissions for the host. The shell does not request screen or microphone access.
+
+## Windows tasks
+
+[Supervised actions](windows.md) can create files in local app data, change personalization or send a search to Bing in Edge. Recent files, browser history and personalization sync may retain these effects. The webview remembers excluded app names. UI Automation reads focus and target metadata locally. Optional per-run window comparison can include visible tabs and file names. Frames and OCR are processed locally in memory. They do not go to the model or sandbox audit. Close private material before testing.
 
 ## Constraints for future work
 

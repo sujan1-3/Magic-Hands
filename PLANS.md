@@ -96,7 +96,7 @@ Execution order for M1
 - Local Windows checks passed with 33 Rust tests, 8 Node tests and offline Chromium tests at desktop and phone sizes. Windows user DPAPI round-trip and independent session registrations passed. MinGW still warns about a duplicate resource manifest.
 - Live Ollama discovery and the opt-in smoke test saved the example note. The Windows UI caught a model omitting the readiness wait. The reviewed script now includes that wait and a regression test checks both variants. The repeated Windows run completed 5/5 steps.
 - Protocol tests cover six adapters. Only the Ollama fixture comes from live inference. Cloud examples are synthetic. No paid API calls or live ChatGPT login, token rotation or revocation were tested. Android needs a device check for its keystore and browser callback.
-- Verify the public commit in [Build](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml). Stop for review before M3.
+- M2 passed [both builds](https://github.com/sujan1-3/Magic-Hands/actions/runs/49959358808) at 3eb4a38.
 
 ## M3 · Windows
 
@@ -105,15 +105,24 @@ Execution order for M1
 3. Wire the Windows-only planner and consent flow into the packaged host. Preserve the offline sandbox and Android.
 4. Exercise real apps with disposable data, measure interruption, review limitations and verify both hosted jobs before M4.
 
-- [ ] Implement UIA-first observations, password and app exclusion, consented
+- [x] Implement UIA-first observations, password and app exclusion, consented
   capture, tile diffs, bounded keyframes, readiness and a reviewed OCR fallback.
   Invalidate coordinates on DPI, window or display changes.
-- [ ] Add a non-activating overlay with visible edge, ghost hand, pre-click ripple,
+- [x] Add a non-activating overlay with visible edge, ghost hand, pre-click ripple,
   controllable Stop, tray shortcut and double Escape within one second. Preempt
   on physical input, release held inputs and require explicit resume.
 - [ ] **Exit** — exercise Notepad save, Explorer rename, Settings dark mode with
   approval and Edge search on disposable data. Measure interruption below 100 ms
   under load. Prove no action dispatch while a password field has focus.
+
+### M3 verification · 17 December 2026
+
+- See the [Windows guide](docs/windows.md) and [driver decision](docs/decisions/0007-supervised-windows.md). Runs are one-shot. There is no pointer injection. The hand and ring indicate the intended control before keyboard or semantic input.
+- On English Windows 11 build 26300 a local Ollama model proposed a note. After native approval, Notepad saved “Pack a raincoat” and the file matched exactly. A separate approved capture detected ten changed tiles and matched “Bring tea” via OCR on this PC.
+- Explorer selected and renamed a fresh Draft.txt to Trip notes.txt. The Windows 11 rename field exposes UIRenameTextElement. Edge opened a new window and the title matched the Bing search for Kyoto gardens.
+- Settings declined a request without launching. An approved same-mode check located the Colors control through ApplicationFrameHost and verified Dark without a change. A real mode switch and restoration remain unverified. Keep the exit item open until tested with consent.
+- The exclusion list blocked Notepad. Escape during startup left no task directory. An empty native password field reported IsPassword and the focus guard blocked. The maximum cancellation-to-worker delay was 4.94 ms over 100 trials with four tile workers. This excludes input-device delivery and already submitted calls.
+- Local checks passed with 38 Rust tests, 8 Node tests, the two additional Windows probes, offline desktop and mobile Chromium, the benchmark, Windows x64 and Android ARM64 debug builds. The local MinGW linker still warns about a duplicate manifest. No physical Android test. Verify remote results in [Build](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml) before review.
 
 ## M4 · Voice and pointing
 

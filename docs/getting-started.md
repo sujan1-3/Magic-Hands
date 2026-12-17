@@ -13,7 +13,7 @@ Run `rustup target add wasm32-unknown-unknown` first. A download of the
 2. Extract the ZIP. The Windows artifact contains `magichands.exe`. On Windows
    10/11 x64 with WebView2 installed, open it normally. On Android use the
    ARM64 debug APK on a development device as described below.
-3. Run **Save an article** and check Notes for the saved Kyoto text. Open **Models** for [a local or hosted AI walkthrough](providers.md). Forget saved keys and sign out before uninstalling.
+3. Run **Save an article** and check Notes for the saved Kyoto text. Open **Models** for [a local or hosted AI walkthrough](providers.md). On Windows 11, try [a real Notepad task](windows.md) from **Windows tasks**. Forget saved keys and sign out before uninstalling.
    Remove the extracted folder on Windows or uninstall MagicHands on Android.
 
 Artifacts expire after seven days. These are unsigned Windows developer builds

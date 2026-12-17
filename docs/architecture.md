@@ -19,10 +19,13 @@ replacing the desktop. The UI exposes the latest 256 redacted events.
 
 [The scripted provider](../crates/core/src/provider.rs) selects templates by word
 overlap. A fixed virtual clock and stable IDs make runs reproducible. A script
-can change only the five mock apps. Live mode will require a separate driver
-and a host-side security boundary. See [the sandbox reference](../sandbox/README.md).
+can change only the five mock apps. See [the Windows driver decision](decisions/0007-supervised-windows.md) for the independent device path. See [the sandbox reference](../sandbox/README.md).
 
-## Future contracts for device control
+## Packaged Windows builds
+
+[Windows tasks](../apps/ui/src/WindowsTasks.tsx) accepts an example, a manual edit or a validated model proposal. The packaged Windows host exposes two additional commands for execution and cancellation. The worker reparses [one intent](../crates/core/src/windows_task.rs), requests native approval and runs a [fixed procedure](../crates/platform-win/src/desktop.rs) with independent stop controls. [Try the four procedures](windows.md).
+
+## Future contracts for broader device control
 
 ```mermaid
 flowchart LR

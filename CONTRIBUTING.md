@@ -2,7 +2,7 @@
 
 Start with the [offline preview](docs/preview.html) or [run the UI](README.md#run-from-source).
 We welcome focused fixes, accessibility reports and corrections to the setup guide.
-M2 adds [opt-in text providers](docs/providers.md) to the sandbox. Please discuss new native permissions,
+Read the [provider](docs/providers.md) and [Windows testing](docs/windows.md) guides. Please discuss new native permissions,
 provider code or large dependencies in an issue before implementing them.
 
 ## A first pull request

@@ -1,7 +1,6 @@
 # Control and safety requirements
 
-M2 accepts optional model proposals. Only the reviewed script runs, using a closed set of in-memory actions. See [the actual sandbox limits](../sandbox/README.md).
-The controls below are requirements for later live integrations. Text heuristics
+Sandbox scripts operate on [in-memory apps](../sandbox/README.md). [Windows tasks](windows.md) use separate native approvals for four constrained procedures. The table below is the broader product safety target. Text heuristics
 in the demo can miss sensitive data and can block ordinary numbers. Use fictional data.
 
 | Situation | Required behavior |

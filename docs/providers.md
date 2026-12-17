@@ -4,6 +4,8 @@ Model connections work in the [packaged Windows and Android builds](getting-star
 The downloaded HTML, Vite and Tauri development previews offer a sample response only.
 **Models** is separate from the task library search, which always matches local templates.
 
+For real Windows control, use **Windows tasks → Plan with AI**. The [Windows guide](windows.md) explains the separate approval and result checks. This sends your task and instructions for four supported actions to the selected planner. The main **Models** button generates virtual scripts.
+
 ## Start with Ollama on Windows
 
 1. Install [Ollama](https://ollama.com/download/windows). Start it and use `ollama list` to see installed models. If the list is empty, choose a small instruction model from the [library](https://ollama.com/library) and run `ollama pull <model-name>` with its actual name. Download size and memory requirements vary.
@@ -50,7 +52,7 @@ A [plan limit or stream failure](https://developers.openai.com/siwc/token-sharin
 ## Profiles and costs
 
 - **Planner** drafts a script. **Actor** revises a task and draft you paste. **Monitor** checks a proposal and returns an advisory allow/block answer. Each role uses its own saved route. Only a reviewed script can be loaded, and the sandbox always applies its own rules.
-- Expand **Capabilities & estimated costs**. Check the inferred settings and use **Save profile** after edits. The registry stores a local profile per provider, base and model. The system-role flag affects compatible chat requests. Other modality flags describe the model for future work. M2 sends text only. Overrides cannot add plan permissions. **Reset planner route** restores the default connection while keeping keys and estimates.
+- Expand **Capabilities & estimated costs**. Check the inferred settings and use **Save profile** after edits. The registry stores a local profile per provider, base and model. The system-role flag affects compatible chat requests. Other modality flags describe the model for future work. The provider receives text only. Overrides cannot add plan permissions. **Reset planner route** restores the default connection while keeping keys and estimates.
 - Enter USD prices per million input and output tokens and context size. The model panel reports provider token counts when supplied. Unknown prices stay unknown. The task footer tracks the separate simulated run.
 - Optional estimated session, day and month budgets reserve the configured context plus 1,024 output tokens before a request. A cap with missing prices or context stops the request. Thresholds are 50%, 80% and 100%. A successful usage report reconciles the reservation. Failed, cancelled or unmetered requests keep it. Plan limits are separate. These local estimates depend on accurate inputs and do not enforce account-wide billing. Use provider-side spending controls too.
 

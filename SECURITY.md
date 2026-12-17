@@ -1,7 +1,6 @@
 # Security
 
-Only the current development branch receives fixes. M2 has no production
-release and grants no AI model control over a device.
+Only the current development branch receives fixes. The Windows developer preview can perform [four supervised tasks](docs/windows.md) after native approval. Run as a standard user with disposable data. There is no production release.
 
 Please do not post sensitive reports, tokens, personal data or reproductions
 containing private material in public issues. Use **Security → Report a
@@ -12,4 +11,4 @@ Include the affected commit, environment, observed impact and a minimal
 synthetic reproduction in the private report. Maintainers should acknowledge,
 reproduce, agree on coordinated disclosure and add a regression test before
 releasing a fix. Do not ask for credentials or private screen recordings.
-See [future safety requirements](docs/safety.md).
+See [safety requirements](docs/safety.md).
