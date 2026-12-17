@@ -1,6 +1,8 @@
 //! Native credentials and network access are available only to the bundled UI.
 mod providers;
 mod vault;
+#[cfg(windows)]
+mod voice;
 
 #[cfg(windows)]
 #[tauri::command]
@@ -33,12 +35,17 @@ fn stop_windows() {
 pub fn run() {
     let builder = tauri::Builder::default().manage(providers::Router::default());
     #[cfg(windows)]
-    let builder = builder.invoke_handler(tauri::generate_handler![
-        providers::provider_request,
-        providers::cancel_provider,
-        windows_task,
-        stop_windows
-    ]);
+    let builder = builder
+        .manage(voice::Voice::default())
+        .invoke_handler(tauri::generate_handler![
+            voice::speech_local,
+            voice::speech_stream,
+            voice::speech_cancel,
+            providers::provider_request,
+            providers::cancel_provider,
+            windows_task,
+            stop_windows
+        ]);
     #[cfg(not(windows))]
     let builder = builder.invoke_handler(tauri::generate_handler![
         providers::provider_request,

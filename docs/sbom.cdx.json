@@ -455,6 +455,23 @@
     },
     {
       "type": "library",
+      "name": "chacha20",
+      "version": "0.10.2",
+      "purl": "pkg:cargo/chacha20@0.10.2",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/chacha20/0.10.2/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "combine",
       "version": "4.6.10",
       "purl": "pkg:cargo/combine@4.6.10",
@@ -688,6 +705,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/darling_macro/0.24.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "data-encoding",
+      "version": "2.11.1",
+      "purl": "pkg:cargo/data-encoding@2.11.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/data-encoding/2.11.1/download"
         }
       ]
     },
@@ -2529,6 +2563,40 @@
     },
     {
       "type": "library",
+      "name": "rand",
+      "version": "0.10.5",
+      "purl": "pkg:cargo/rand@0.10.5",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rand/0.10.5/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rand_core",
+      "version": "0.10.1",
+      "purl": "pkg:cargo/rand_core@0.10.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rand_core/0.10.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "raw-window-handle",
       "version": "0.6.2",
       "purl": "pkg:cargo/raw-window-handle@0.6.2",
@@ -3119,6 +3187,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/servo_arc/0.5.0/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sha1",
+      "version": "0.11.0",
+      "purl": "pkg:cargo/sha1@0.11.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/sha1/0.11.0/download"
         }
       ]
     },
@@ -3804,6 +3889,23 @@
     },
     {
       "type": "library",
+      "name": "tokio-tungstenite",
+      "version": "0.30.0",
+      "purl": "pkg:cargo/tokio-tungstenite@0.30.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/tokio-tungstenite/0.30.0/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "tokio-util",
       "version": "0.7.20",
       "purl": "pkg:cargo/tokio-util@0.7.20",
@@ -4054,6 +4156,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/try-lock/0.2.5/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tungstenite",
+      "version": "0.30.0",
+      "purl": "pkg:cargo/tungstenite@0.30.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/tungstenite/0.30.0/download"
         }
       ]
     },

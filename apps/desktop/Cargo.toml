@@ -21,6 +21,9 @@ serde = { version="1", features= ["derive"] }
 tokio = { version="1", features= ["sync"] }
 
 [target.'cfg(windows)'.dependencies]
+tokio-tungstenite = {version = "=0.30.0", default-features=false, features= ["connect"] }
+futures-util = { version="0.3", features= ["sink"] }
+magichands-core = {path="../../crates/core"}
 magichands-platform-win = {path="../../crates/platform-win"}
 windows-sys = { version="0.61", features= ["Win32_Security_Cryptography", "Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
