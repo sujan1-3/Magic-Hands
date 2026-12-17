@@ -1,6 +1,6 @@
 # MagicHands execution plan
 
-**Current milestone · M1** — ship an offline, interactive scripted sandbox. Each later milestone starts with a scoped
+**Current milestone · M2** — add opt-in model providers for sandbox tasks. Each later milestone starts with a scoped
 plan and ends with tests, formatting, lint, type checks, native builds, a diff
 review and updated docs. Record failures and remaining limits alongside results.
 
@@ -71,9 +71,14 @@ Execution order for M1
 - WebAssembly is embedded as base64 because the Windows bundler rejected a direct
   inline Wasm import. The compiler remaps local paths before export. The renderer
   owns this isolated simulation only. No native capability was added.
-- M2 remains pending. Review provider priorities before adding real inference.
+- M1 complete at [f2ba6bf](https://github.com/sujan1-3/Magic-Hands/actions/runs/49855791535).
 
 ## M2 · Providers and billing
+
+1. Verify official API and OAuth contracts and keep all credentials in the native host.
+2. Build adapters, discovery, capability routing, cancellation and protected storage.
+3. Connect a native model planner to the sandbox through explicit proposal review.
+4. Test fixtures, switching, sign-in boundaries and opt-in local inference. Check both hosted builds. Stop before M3.
 
 - [ ] Implement discovery, editable capability profiles, role routing and a settings
   screen. Support OpenAI API, Anthropic, Gemini, OpenRouter and configurable
