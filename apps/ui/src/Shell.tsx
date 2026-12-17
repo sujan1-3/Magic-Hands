@@ -1,3 +1,5 @@
+import { Providers } from "./Providers";
+import "./providers.css";
 import { useEffect, useState, useCallback, useRef } from "react";
 import type { Engine, Session, Dispatch, Review, Action, Task } from "./engine";
 import { VirtualDesktop } from "./VirtualDesktop";
@@ -202,6 +204,7 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
   const [query, search] = useState("");
   const [input, change] = useState("");
   const [speed, pace] = useState(310);
+  const [models, openModels] = useState(false);
   const [monitor, show] = useState(false);
   const [error, fail] = useState(false);
   const dispatch = useCallback(
@@ -274,9 +277,20 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           MagicHands<span>Sandbox</span>
         </div>
         <div className="row">
+          <button
+            className="modelToggle"
+            type="button"
+            onClick={() => {
+              if (active) dispatch({ op: "stop" });
+              openModels(true);
+            }}
+          >
+            <Icon name="Settings" />
+            Models
+          </button>
           <span className="offline">
             <i />
-            Offline
+            Local sandbox
           </span>
           <button
             type="button"
@@ -361,7 +375,9 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
         <div className="stage">
           <div className="intro">
             <div className="row">
-              <div className="kicker">SCRIPTED AGENT</div>
+              <div className="kicker">
+                {task.id === "custom" ? "SANDBOX SCRIPT" : "SCRIPTED AGENT"}
+              </div>
               <span className="state">{states[s.status]}</span>
             </div>
             <h1>{task.title}</h1>
@@ -446,11 +462,22 @@ export function Shell({ engine, initial }: { engine: Engine; initial: Session })
           </div>
           <p className="footnote">
             <Icon name="lock" size={14} />
-            Local simulation only. Scripted steps use fictional data. No live AI or device
-            access.
+            Actions stay in the sandbox. Only explicit model requests can send task text.
           </p>
         </div>
       </div>
+      {models && (
+        <Providers
+          close={() => openModels(false)}
+          load={(script) => {
+            const custom = engine.tasks.find((t) => t.id === "custom");
+            if (!custom) return;
+            select(custom);
+            change(script);
+            openModels(false);
+          }}
+        />
+      )}
       {monitor && <Monitor s={s} dispatch={dispatch} close={() => show(false)} />}
     </div>
   );

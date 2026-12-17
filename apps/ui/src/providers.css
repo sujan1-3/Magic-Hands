@@ -1,0 +1,167 @@
+.workspace .modelToggle {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: transparent;
+}
+dialog.models {
+  width: min(675px, 96%);
+  max-height: 92dvh;
+  overflow-wrap: anywhere;
+}
+.models > .subhead {
+  position: sticky;
+  top: -23px;
+  background: var(--panel);
+  z-index: 2;
+  padding: 12px 0;
+  margin: -10px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.models h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+}
+.models .row {
+  flex-wrap: wrap;
+}
+.models select {
+  width: 100%;
+  margin-top: 6px;
+  color: var(--text);
+  font-weight: 500;
+}
+.models p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.models .live,
+.models .offlineInfo,
+.models .login,
+.models .result {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.models .live {
+  grid-template-columns: minmax(0, 1fr);
+}
+.models .routeGrid,
+.models .checks,
+.models .metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 12px;
+}
+.models .checks,
+.models .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 13px 0;
+}
+.models label {
+  display: block;
+  font-size: 0.83rem;
+}
+.models .credential {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.models .credential label {
+  flex: 1 1 190px;
+}
+.models fieldset {
+  border: none;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.models .tick {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+  line-height: 1.45;
+}
+.models .tick input {
+  accent-color: var(--solid);
+  margin: 0;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.models details {
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 13px;
+}
+.models summary {
+  font-weight: 550;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.models details p,
+.models .result h3 {
+  margin-top: 12px;
+}
+.models .chat {
+  color: white;
+  background: #111;
+  font-weight: 550;
+}
+.models .chat:hover:not(:disabled) {
+  background: #383838;
+}
+.models pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  background: var(--bg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.models .modelError {
+  color: var(--red);
+  font-size: 0.9rem;
+}
+.models .feedback {
+  color: var(--green);
+  font-size: 0.86rem;
+}
+.models .feedback:empty {
+  display: none;
+}
+.models .receipt {
+  font-variant-numeric: tabular-nums;
+}
+.models .result {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+}
+.models .offlineInfo .kicker {
+  margin-top: 6px;
+}
+@media (max-width: 750px) {
+  .workspace .top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .workspace .top .row {
+    flex-wrap: wrap;
+  }
+  .models .routeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .models .checks,
+  .models .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  dialog.models {
+    padding: 15px;
+  }
+  .models > .subhead {
+    top: -15px;
+  }
+}

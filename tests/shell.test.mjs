@@ -38,7 +38,10 @@ test("Tauri shares assets and never receives device permissions", () => {
   assert.equal(config.version, JSON.parse(readFileSync("package.json", "utf8")).version);
   for (const icon of config.bundle.icon) assert.ok(existsSync(resolve("apps/desktop", icon)));
   assert.deepEqual(config.app.security.capabilities, []);
-  assert.match(config.app.security.csp, /connect-src 'none'/);
+  assert.match(
+    config.app.security.csp,
+    /connect-src ipc: http:\/\/ipc\.localhost https:\/\/ipc\.localhost;/,
+  );
   assert.match(config.app.security.csp, /script-src 'self' 'wasm-unsafe-eval'/);
   assert.equal(config.app.withGlobalTauri ?? false, false);
   assert.equal(config.bundle.active, false);

@@ -51,7 +51,7 @@ for (const p of metadata.packages) {
 }
 const components = [...records.keys()].sort().map((key) => records.get(key));
 const scope =
-  "M1 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review.";
+  "M2 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review.";
 const bom = {
   bomFormat: "CycloneDX",
   specVersion: "1.6",
@@ -85,6 +85,9 @@ const ui = [
       read(`node_modules/${name}/LICENSE`).trimEnd(),
     ),
   ),
+  "",
+  "Tauri JavaScript API",
+  read("node_modules/@tauri-apps/api/LICENSE-MIT").trimEnd(),
   "",
   "Inter Variable",
   read("node_modules/@fontsource-variable/inter/LICENSE").trimEnd(),

@@ -7,7 +7,7 @@
       "type": "application",
       "name": "MagicHands",
       "version": "0.0.1",
-      "description": "M1 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review."
+      "description": "M2 source inventory for the npm lock (including optional tooling) and Cargo Windows x64, Android ARM64 and WebAssembly targets. Generated Gradle, SDK and runtime artifacts need separate release review."
     }
   },
   "components": [
@@ -81,6 +81,23 @@
     },
     {
       "type": "library",
+      "name": "android_system_properties",
+      "version": "0.1.7",
+      "purl": "pkg:cargo/android_system_properties@0.1.7",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/android_system_properties/0.1.7/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "anyhow",
       "version": "1.0.105",
       "purl": "pkg:cargo/anyhow@1.0.105",
@@ -110,6 +127,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/atomic-waker/1.1.2/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "base64",
+      "version": "0.22.1",
+      "purl": "pkg:cargo/base64@0.22.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/base64/0.22.1/download"
         }
       ]
     },
@@ -1170,6 +1204,23 @@
     {
       "type": "library",
       "name": "getrandom",
+      "version": "0.2.17",
+      "purl": "pkg:cargo/getrandom@0.2.17",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/getrandom/0.2.17/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "getrandom",
       "version": "0.3.4",
       "purl": "pkg:cargo/getrandom@0.3.4",
       "licenses": [
@@ -1351,6 +1402,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/hybrid-array/0.4.16/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hyper-rustls",
+      "version": "0.27.11",
+      "purl": "pkg:cargo/hyper-rustls@0.27.11",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR ISC OR MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/hyper-rustls/0.27.11/download"
         }
       ]
     },
@@ -1645,6 +1713,23 @@
     },
     {
       "type": "library",
+      "name": "jni-macros",
+      "version": "0.22.5",
+      "purl": "pkg:cargo/jni-macros@0.22.5",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/jni-macros/0.22.5/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "jni-sys-macros",
       "version": "0.4.1",
       "purl": "pkg:cargo/jni-sys-macros@0.4.1",
@@ -1708,6 +1793,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/jni/0.21.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jni",
+      "version": "0.22.5",
+      "purl": "pkg:cargo/jni@0.22.5",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/jni/0.22.5/download"
         }
       ]
     },
@@ -2082,6 +2184,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/num_enum_derive/0.7.6/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "once_cell",
+      "version": "1.21.4",
+      "purl": "pkg:cargo/once_cell@1.21.4",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/once_cell/1.21.4/download"
         }
       ]
     },
@@ -2495,6 +2614,23 @@
     },
     {
       "type": "library",
+      "name": "ring",
+      "version": "0.17.14",
+      "purl": "pkg:cargo/ring@0.17.14",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND ISC"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/ring/0.17.14/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "rustc-hash",
       "version": "2.1.5",
       "purl": "pkg:cargo/rustc-hash@2.1.5",
@@ -2529,6 +2665,91 @@
     },
     {
       "type": "library",
+      "name": "rustls-pki-types",
+      "version": "1.16.0",
+      "purl": "pkg:cargo/rustls-pki-types@1.16.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rustls-pki-types/1.16.0/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rustls-platform-verifier-android",
+      "version": "0.2.0",
+      "purl": "pkg:cargo/rustls-platform-verifier-android@0.2.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rustls-platform-verifier-android/0.2.0/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rustls-platform-verifier",
+      "version": "0.7.1",
+      "purl": "pkg:cargo/rustls-platform-verifier@0.7.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rustls-webpki",
+      "version": "0.103.17",
+      "purl": "pkg:cargo/rustls-webpki@0.103.17",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rustls-webpki/0.103.17/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rustls",
+      "version": "0.23.49",
+      "purl": "pkg:cargo/rustls@0.23.49",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR ISC OR MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/rustls/0.23.49/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "rustversion",
       "version": "1.0.23",
       "purl": "pkg:cargo/rustversion@1.0.23",
@@ -2541,6 +2762,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/rustversion/1.0.23/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ryu",
+      "version": "1.0.23",
+      "purl": "pkg:cargo/ryu@1.0.23",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSL-1.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/ryu/1.0.23/download"
         }
       ]
     },
@@ -2784,6 +3022,23 @@
     },
     {
       "type": "library",
+      "name": "serde_urlencoded",
+      "version": "0.7.1",
+      "purl": "pkg:cargo/serde_urlencoded@0.7.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/serde_urlencoded/0.7.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "serde_with",
       "version": "3.25.0",
       "purl": "pkg:cargo/serde_with@3.25.0",
@@ -2915,6 +3170,40 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/simd-adler32/0.3.10/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "simd_cesu8",
+      "version": "1.2.1",
+      "purl": "pkg:cargo/simd_cesu8@1.2.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/simd_cesu8/1.2.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "simdutf8",
+      "version": "0.1.5",
+      "purl": "pkg:cargo/simdutf8@0.1.5",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/simdutf8/0.1.5/download"
         }
       ]
     },
@@ -3068,6 +3357,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/strsim/0.11.1/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "subtle",
+      "version": "2.6.1",
+      "purl": "pkg:cargo/subtle@2.6.1",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/subtle/2.6.1/download"
         }
       ]
     },
@@ -3464,6 +3770,40 @@
     },
     {
       "type": "library",
+      "name": "tokio-macros",
+      "version": "2.7.2",
+      "purl": "pkg:cargo/tokio-macros@2.7.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/tokio-macros/2.7.2/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tokio-rustls",
+      "version": "0.26.6",
+      "purl": "pkg:cargo/tokio-rustls@0.26.6",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/tokio-rustls/0.26.6/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "tokio-util",
       "version": "0.7.20",
       "purl": "pkg:cargo/tokio-util@0.7.20",
@@ -3782,6 +4122,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/unicode-segmentation/1.14.0/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "untrusted",
+      "version": "0.9.0",
+      "purl": "pkg:cargo/untrusted@0.9.0",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/untrusted/0.9.0/download"
         }
       ]
     },
@@ -4110,6 +4467,40 @@
     },
     {
       "type": "library",
+      "name": "webpki-root-certs",
+      "version": "1.0.12",
+      "purl": "pkg:cargo/webpki-root-certs@1.0.12",
+      "licenses": [
+        {
+          "expression": "CDLA-Permissive-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/webpki-root-certs/1.0.12/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "webpki-roots",
+      "version": "1.0.12",
+      "purl": "pkg:cargo/webpki-roots@1.0.12",
+      "licenses": [
+        {
+          "expression": "CDLA-Permissive-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/webpki-roots/1.0.12/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "webview2-com-macros",
       "version": "0.8.1",
       "purl": "pkg:cargo/webview2-com-macros@0.8.1",
@@ -4275,6 +4666,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/windows-interface/0.59.3/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "windows-link",
+      "version": "0.100.0",
+      "purl": "pkg:cargo/windows-link@0.100.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/windows-link/0.100.0/download"
         }
       ]
     },
@@ -4649,6 +5057,23 @@
         {
           "type": "distribution",
           "url": "https://crates.io/api/v1/crates/zerofrom/0.1.8/download"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zeroize",
+      "version": "1.9.2",
+      "purl": "pkg:cargo/zeroize@1.9.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://crates.io/api/v1/crates/zeroize/1.9.2/download"
         }
       ]
     },
@@ -5244,6 +5669,23 @@
         {
           "type": "distribution",
           "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@tauri-apps/api",
+      "version": "2.13.0",
+      "purl": "pkg:npm/%40tauri-apps/api@2.13.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz"
         }
       ]
     },

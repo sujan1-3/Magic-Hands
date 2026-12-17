@@ -20,7 +20,7 @@
     ],
     "security": {
       "capabilities": [],
-      "csp": "default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval'"
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost https://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' 'wasm-unsafe-eval'"
     }
   },
   "bundle": {

@@ -23,6 +23,10 @@ with sync_playwright() as p:
         expect(page.locator(".state")).to_have_text(name,timeout=10000)
     def run():
         click("Run task")
+    click("Models")
+    click("Load sample into editor")
+    expect(page.get_by_label("Action script")).to_have_value('open app "Notes"\nwait ready 500\ntype @note "Bring tea"\nclick @save "Save note"\ndone')
+    click("Save an article")
     page.get_by_label("Playback speed").select_option("40")
     run()
     status("Complete")
