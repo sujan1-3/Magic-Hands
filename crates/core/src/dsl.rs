@@ -58,7 +58,7 @@ impl Action {
             }
             Drag => point(t).is_some() && point(v).is_some(),
             Wait => t == "ready" && v.parse::<u16>().is_ok_and(|ms| (1..=5000).contains(&ms)),
-            Note => point(t).is_some() && v.is_empty(),
+            Note => (point(t).is_some() || element(t)) && v.is_empty(),
             Say | Confirm | Ask | Done => t.is_empty() && v.is_empty(),
         };
         if self.v != 1

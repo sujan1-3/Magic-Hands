@@ -25,6 +25,11 @@ static CANCEL: AtomicBool = AtomicBool::new(true);
 static HEARTBEAT: AtomicU64 = AtomicU64::new(0);
 static ESC: AtomicU64 = AtomicU64::new(0);
 static POINTER: Mutex<Option<(i32, i32, Instant)>> = Mutex::new(None);
+static CAPTION: Mutex<String> = Mutex::new(String::new());
+pub fn caption(value: &str) -> Result<()> {
+    *CAPTION.lock().map_err(|_| "Overlay unavailable.")? = value.chars().take(140).collect();
+    check()
+}
 const TRAY: u32 = WM_APP + 12;
 pub fn cancel() {
     CANCEL.store(true, Ordering::SeqCst)
@@ -54,7 +59,7 @@ pub fn cue(x: i32, y: i32) -> Result<()> {
 unsafe extern "system" fn keyboard(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
     // SAFETY: Windows supplies KBDLLHOOKSTRUCT only for nonnegative hook codes.
     unsafe {
-        if code >= 0 && matches!(w as u32, WM_KEYDOWN | WM_SYSKEYDOWN) {
+        if code >= 0 {
             let event = &*(l as *const KBDLLHOOKSTRUCT);
             if event.dwExtraInfo != TAG || event.flags & LLKHF_INJECTED == 0 {
                 if event.vkCode == VK_ESCAPE as u32 {
@@ -72,7 +77,11 @@ unsafe extern "system" fn keyboard(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
 }
 unsafe extern "system" fn mouse(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
     if code >= 0 {
-        cancel();
+        // Only the paired mouse batch submitted by this worker is exempt.
+        let event = unsafe { &*(l as *const MSLLHOOKSTRUCT) };
+        if event.dwExtraInfo != TAG || event.flags & LLMHF_INJECTED == 0 {
+            cancel();
+        }
     }
     unsafe { CallNextHookEx(null_mut(), code, w, l) }
 }
@@ -134,6 +143,11 @@ fn paint(h: HWND, rect: RECT, origin: (i32, i32)) -> bool {
             let (x, y) = (x - origin.0, y - origin.1);
             let r = 14 + ((start.elapsed().as_millis() / 12) % 22) as i32;
             Ellipse(dc, x - r, y - r, x + r, y + r);
+            MoveToEx(dc, x + 60, y - 60, null_mut());
+            LineTo(dc, x + 19, y - 19);
+            LineTo(dc, x + 21, y - 42);
+            MoveToEx(dc, x + 19, y - 19, null_mut());
+            LineTo(dc, x + 42, y - 21);
             DrawIconEx(
                 dc,
                 x - 7,
@@ -144,6 +158,34 @@ fn paint(h: HWND, rect: RECT, origin: (i32, i32)) -> bool {
                 0,
                 null_mut(),
                 DI_NORMAL,
+            );
+        }
+        if let Ok(text) = CAPTION.lock()
+            && !text.is_empty()
+        {
+            let mut msg: Vec<u16> = text.encode_utf16().collect();
+            let left = GetSystemMetrics(SM_CXSCREEN) / 2 - origin.0;
+            let bottom = GetSystemMetrics(SM_CYSCREEN) - origin.1 - 80;
+            let mut panel = RECT {
+                left: left - 280,
+                top: bottom - 88,
+                right: left + 280,
+                bottom,
+            };
+            let bg = CreateSolidBrush(0x0033241c);
+            FillRect(dc, &panel, bg);
+            DeleteObject(bg);
+            SetTextColor(dc, 0x00ffffff);
+            SetBkMode(dc, TRANSPARENT as i32);
+            panel.top += 12;
+            panel.left += 12;
+            panel.right -= 12;
+            DrawTextW(
+                dc,
+                msg.as_mut_ptr(),
+                msg.len() as i32,
+                &mut panel,
+                DT_CENTER | DT_WORDBREAK | DT_NOPREFIX,
             );
         }
         SelectObject(dc, brush);
@@ -167,6 +209,7 @@ impl Watch {
     pub fn start(owner: usize) -> Result<Self> {
         let (tx, rx) = std::sync::mpsc::sync_channel(1);
         *POINTER.lock().map_err(|_| "Overlay unavailable.")? = None;
+        CAPTION.lock().map_err(|_| "Overlay unavailable.")?.clear();
         ESC.store(0, Ordering::Relaxed);
         CANCEL.store(false, Ordering::SeqCst);
         let handle = thread::spawn(move || {
@@ -240,6 +283,7 @@ impl Watch {
                     MOD_CONTROL | MOD_SHIFT | MOD_NOREPEAT,
                     VK_SPACE as u32,
                 );
+                let hot_error = if hot == 0 { GetLastError() } else { 0 };
                 let keys = SetWindowsHookExW(WH_KEYBOARD_LL, Some(keyboard), module, 0);
                 let pointer = SetWindowsHookExW(WH_MOUSE_LL, Some(mouse), module, 0);
                 let bounds = RECT {
@@ -259,8 +303,10 @@ impl Watch {
                 HEARTBEAT.store(GetTickCount64(), Ordering::Release);
                 let _ = tx.send(if ok {
                     Ok(())
-                } else if hot == 0 {
+                } else if hot == 0 && hot_error == ERROR_HOTKEY_ALREADY_REGISTERED {
                     Err("Ctrl+Shift+Space is in use. Release that shortcut and try again.")
+                } else if hot == 0 {
+                    Err("Windows denied the emergency shortcut. Use an ordinary interactive desktop. No action taken.")
                 } else {
                     Err("The stop controls or input monitor could not be started.")
                 });

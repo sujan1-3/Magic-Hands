@@ -43,7 +43,7 @@ pub fn view() -> Option<View> {
         })
     }
 }
-fn image(pid: u32) -> Option<PathBuf> {
+pub(crate) fn image(pid: u32) -> Option<PathBuf> {
     // SAFETY: only the foreground process image name is queried, with limited access.
     unsafe {
         let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
@@ -62,7 +62,7 @@ fn image(pid: u32) -> Option<PathBuf> {
         ))
     }
 }
-fn title(h: usize) -> String {
+pub(crate) fn title(h: usize) -> String {
     let mut buf = [0; 512];
     let len = unsafe { GetWindowTextW(h as _, buf.as_mut_ptr(), buf.len() as i32) };
     String::from_utf16_lossy(&buf[..len as usize])
@@ -182,7 +182,7 @@ pub fn cue(e: &Element, v: View) -> Result<()> {
         r.top + ((r.bottom - r.top) / 2).min(36),
     )
 }
-pub struct Eyes(IUIAutomation);
+pub struct Eyes(pub(crate) IUIAutomation, pub(crate) bool);
 impl Eyes {
     #[cfg(test)]
     pub fn is_password_probe(&self) -> bool {
@@ -197,7 +197,7 @@ impl Eyes {
     pub fn new() -> Result<Self> {
         // SAFETY: COM is initialized for the worker and interfaces stay on that worker.
         unsafe { CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER) }
-            .map(Self)
+            .map(|api| Self(api, false))
             .map_err(|_| "Windows UI Automation is unavailable.")
     }
     pub fn focus(&self) -> Result<Element> {
@@ -224,17 +224,17 @@ impl Eyes {
         }
         Ok(e)
     }
-    fn belongs(&self, v: View, e: &Element) -> bool {
+    pub(crate) fn belongs(&self, v: View, e: &Element) -> bool {
         // SAFETY: the worker owns these interfaces. Require a bounded ancestry
-        // walk to the exact pinned HWND for the cross-process Settings case.
+        // walk to the exact HWND for general control, even for same-process tabs.
         unsafe {
             let Ok(pid) = e.CurrentProcessId() else {
                 return false;
             };
-            if pid as u32 == v.pid {
+            if !self.1 && pid as u32 == v.pid {
                 return true;
             }
-            if !settings_host(v.pid) || !settings_process(pid as u32) {
+            if !self.1 && (!settings_host(v.pid) || !settings_process(pid as u32)) {
                 return false;
             }
             let Ok(walker) = self.0.RawViewWalker() else {

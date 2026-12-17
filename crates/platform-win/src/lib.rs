@@ -13,6 +13,8 @@ mod overlay;
 #[cfg(windows)]
 pub mod speech;
 #[cfg(windows)]
+pub mod supervised;
+#[cfg(windows)]
 pub use desktop::{run, stop};
 pub type Result<T> = std::result::Result<T, &'static str>;
 

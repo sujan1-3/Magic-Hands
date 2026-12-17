@@ -25,15 +25,17 @@ pub enum Gesture {
     SelectAll,
     Address,
     Enter,
+    Escape,
 }
 impl Gesture {
-    fn batch(self) -> Vec<INPUT> {
+    pub(crate) fn batch(self) -> Vec<INPUT> {
         let (vk, ctrl) = match self {
             Self::Save => (b'S' as u16, true),
             Self::Rename => (VK_F2, false),
             Self::SelectAll => (b'A' as u16, true),
             Self::Address => (b'L' as u16, true),
             Self::Enter => (VK_RETURN, false),
+            Self::Escape => (VK_ESCAPE, false),
         };
         let mut keys = Vec::new();
         if ctrl {
@@ -46,7 +48,58 @@ impl Gesture {
         keys
     }
 }
-fn dispatch(batch: &[INPUT]) -> Result<()> {
+
+/// Called only after native review, hit testing and a visible cue.
+pub(crate) fn click(x: i32, y: i32) -> Result<()> {
+    use windows_sys::Win32::UI::WindowsAndMessaging::*;
+    let metric = |m| unsafe { GetSystemMetrics(m) };
+    let scale = |n: i32, origin: i32, size: i32| -> Result<i32> {
+        if size < 2 || n < origin || n >= origin + size {
+            return Err("Target outside desktop.");
+        }
+        Ok(((n - origin) as i64 * 65535 / (size - 1) as i64) as i32)
+    };
+    let dx = scale(x, metric(SM_XVIRTUALSCREEN), metric(SM_CXVIRTUALSCREEN))?;
+    let dy = scale(y, metric(SM_YVIRTUALSCREEN), metric(SM_CYVIRTUALSCREEN))?;
+    let mouse = |flags| INPUT {
+        r#type: INPUT_MOUSE,
+        Anonymous: INPUT_0 {
+            mi: MOUSEINPUT {
+                dx,
+                dy,
+                dwFlags: flags,
+                dwExtraInfo: overlay::TAG,
+                ..Default::default()
+            },
+        },
+    };
+    let batch = [
+        mouse(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK),
+        mouse(MOUSEEVENTF_LEFTDOWN),
+        mouse(MOUSEEVENTF_LEFTUP),
+    ];
+    if [
+        VK_CONTROL, VK_MENU, VK_SHIFT, VK_LWIN, VK_RWIN, VK_LBUTTON, VK_RBUTTON,
+    ]
+    .iter()
+    .any(|&v| unsafe { GetAsyncKeyState(v as i32) } < 0)
+    {
+        return Err("Release all keys and buttons.");
+    }
+    overlay::check()?;
+    let n = unsafe { SendInput(3, batch.as_ptr(), size_of::<INPUT>() as i32) };
+    if n != 3 {
+        if n == 2 {
+            unsafe {
+                SendInput(1, &batch[2], size_of::<INPUT>() as i32);
+            }
+        }
+        overlay::cancel();
+        return Err("Click interrupted. Inspect the app.");
+    }
+    overlay::check()
+}
+pub(crate) fn dispatch(batch: &[INPUT]) -> Result<()> {
     overlay::check()?;
     if [VK_CONTROL, VK_MENU, VK_SHIFT, VK_LWIN, VK_RWIN]
         .iter()

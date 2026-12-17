@@ -25,23 +25,23 @@ use windows_sys::{
     },
     core::w,
 };
-static OWNER: Mutex<()> = Mutex::new(());
+pub(crate) static OWNER: Mutex<()> = Mutex::new(());
 const CHANGED: &str = "Target changed. Verify the result manually before trying again.";
 const VERIFY: &str = "Could not verify the result. Check the app manually. No retry was sent.";
 const LAUNCH: &str = "Could not open the approved Windows app.";
-struct Apartment;
+pub(crate) struct Apartment;
 impl Drop for Apartment {
     fn drop(&mut self) {
         unsafe { RoUninitialize() }
     }
 }
-fn init() -> Result<Apartment> {
+pub(crate) fn init() -> Result<Apartment> {
     unsafe { RoInitialize(RO_INIT_MULTITHREADED) }
         .map_err(|_| "Windows automation could not initialize.")?;
     Ok(Apartment)
 }
 pub fn stop() {
-    overlay::cancel()
+    crate::supervised::stop()
 }
 fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
@@ -68,7 +68,7 @@ fn edge() -> Result<PathBuf> {
         .find(|p| p.is_file())
         .ok_or("Microsoft Edge was not found in Program Files.")
 }
-fn confirm(owner: usize, msg: &str) -> Result<()> {
+pub(crate) fn confirm(owner: usize, msg: &str) -> Result<()> {
     let answer = unsafe {
         MessageBoxW(
             owner as _,

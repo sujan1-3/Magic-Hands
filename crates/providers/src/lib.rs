@@ -3,7 +3,10 @@
 mod adapter;
 pub mod oauth;
 mod stream;
-pub use adapter::{Model, Output, Profile, Provider, Role, Route, models, validate_script};
+pub mod supervised;
+pub use adapter::{
+    Model, Output, Profile, Provider, Role, Route, models, valid_model, validate_script,
+};
 use reqwest::{Client, RequestBuilder};
 use serde_json::Value;
 use std::time::Duration;

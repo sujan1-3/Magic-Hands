@@ -9,6 +9,8 @@ publish = false
 magichands-core = { path = "../core" }
 
 [target.'cfg(windows)'.dependencies]
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
 windows = { version = "0.62.2", features = [
   "Foundation", "Foundation_Collections", "Graphics_Capture", "Graphics_DirectX_Direct3D11",
   "Graphics_Imaging", "Media_Ocr", "Globalization", "Storage_Streams",

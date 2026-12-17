@@ -37,7 +37,7 @@ impl Visual {
     pub fn start(eyes: &Eyes, v: View) -> Result<Self> {
         eyes.capture_allowed(v)?;
         let mut visual = Self::open(v).map_err(|_| UNAVAILABLE)?;
-        visual.frame(eyes, None)?;
+        visual.frame(eyes, None, None)?;
         Ok(visual)
     }
     fn open(v: View) -> windows::core::Result<Self> {
@@ -85,7 +85,20 @@ impl Visual {
             last: Vec::new(),
         })
     }
-    fn frame(&mut self, eyes: &Eyes, expected: Option<&str>) -> Result<(usize, Option<bool>)> {
+    pub(crate) fn thumbnail(eyes: &Eyes, v: View) -> Result<Vec<u8>> {
+        eyes.capture_allowed(v)?;
+        let mut capture = Self::open(v).map_err(|_| UNAVAILABLE)?;
+        let mut png = Vec::new();
+        capture.frame(eyes, None, Some(&mut png))?;
+        eyes.capture_allowed(v)?;
+        Ok(png)
+    }
+    fn frame(
+        &mut self,
+        eyes: &Eyes,
+        expected: Option<&str>,
+        output: Option<&mut Vec<u8>>,
+    ) -> Result<(usize, Option<bool>)> {
         eyes.capture_allowed(self.view)?;
         for _ in 0..50 {
             overlay::delay(20)?;
@@ -109,6 +122,28 @@ impl Visual {
             DataReader::FromBuffer(&buf)
                 .and_then(|r| r.ReadBytes(&mut bytes))
                 .map_err(|_| UNAVAILABLE)?;
+            if let Some(out) = output {
+                let (w, h) = (size.Width as usize, size.Height as usize);
+                let stride = w.max(h).div_ceil(640).max(2);
+                let mut rgb = Vec::new();
+                for y in (0..h).step_by(stride) {
+                    for x in (0..w).step_by(stride) {
+                        let i = (y * w + x) * 4;
+                        rgb.extend_from_slice(&[bytes[i + 2], bytes[i + 1], bytes[i]]);
+                    }
+                }
+                bytes.fill(0);
+                let mut enc =
+                    png::Encoder::new(out, w.div_ceil(stride) as u32, h.div_ceil(stride) as u32);
+                enc.set_color(png::ColorType::Rgb);
+                enc.set_depth(png::BitDepth::Eight);
+                let mut writer = enc.write_header().map_err(|_| UNAVAILABLE)?;
+                writer.write_image_data(&rgb).map_err(|_| UNAVAILABLE)?;
+                writer.finish().map_err(|_| UNAVAILABLE)?;
+                rgb.fill(0);
+                let _ = image.Close();
+                return Ok((0, None));
+            }
             let hashes = tiles(&bytes, size.Width as usize, size.Height as usize);
             bytes.fill(0);
             let changes = self
@@ -139,7 +174,7 @@ impl Visual {
                 let _ = f.Close();
             }
         }
-        let (changes, ocr) = self.frame(eyes, Some(expected))?;
+        let (changes, ocr) = self.frame(eyes, Some(expected), None)?;
         Ok(format!(
             " · {changes} changed tiles · {}",
             match ocr {
