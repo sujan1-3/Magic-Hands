@@ -1,6 +1,6 @@
 # MagicHands execution plan
 
-**Current milestone · M3** — supervised Windows tasks. Each later milestone starts with a scoped
+**Current milestone · M4** — voice and pointing. Each later milestone starts with a scoped
 plan and ends with tests, formatting, lint, type checks, native builds, a diff
 review and updated docs. Record failures and remaining limits alongside results.
 
@@ -125,6 +125,11 @@ Execution order for M1
 - Local checks passed with 38 Rust tests, 8 Node tests, the two additional Windows probes, offline desktop and mobile Chromium, the benchmark, Windows x64 and Android ARM64 debug builds. The local MinGW linker still warns about a duplicate manifest. No physical Android test. Verify remote results in [Build](https://github.com/sujan1-3/Magic-Hands/actions/workflows/build.yml) before review.
 
 ## M4 · Voice and pointing
+
+1. Keep voice off until explicitly started. Define final-transcript and pointing rules in Rust, with tests for uncertainty, stale context and Stop.
+2. Add local Windows speech recognition and optional streaming Vosk on loopback. Keep the microphone, caption and speech lifecycles bounded and explicit.
+3. Integrate the task library and Windows review flow. Exercise interruption, focus loss and idle cutoff with synthetic inputs.
+4. Run the same sandbox task from generated speech through both recognizers. Rebuild Windows, Android and the offline preview, then document remaining device tests.
 
 - [ ] Add push-to-talk, hands-free VAD, barge-in, captions, languages, configurable
   silence cutoff and point-plus-speech. Confirm uncertain transcripts before acting.
